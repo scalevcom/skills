@@ -1,0 +1,14 @@
+{
+  "name": "scalev",
+  "description": "Scalev skills for coding agents",
+  "owner": {
+    "name": "Scalev"
+  },
+  "plugins": [
+    {
+      "name": "scalev-apps",
+      "source": "./",
+      "description": "Build, run, and deploy Scalev Apps with the Scalev CLI"
+    }
+  ]
+}

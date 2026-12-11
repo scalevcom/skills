@@ -1,0 +1,10 @@
+{
+  "name": "scalev-apps",
+  "description": "Build, run, and deploy Scalev Apps with the Scalev CLI, and check Preview and deployments through the Scalev MCP server",
+  "author": {
+    "name": "Scalev"
+  },
+  "homepage": "https://dev.scalev.com",
+  "repository": "https://github.com/scalevcom/skills",
+  "license": "MIT"
+}
