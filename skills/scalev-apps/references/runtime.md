@@ -43,7 +43,7 @@ Use `this.env.FILES`, a private Cloudflare R2 bucket: `put(key, body)`, `get(key
 - Preview and Production have separate storage, and files stay when you deploy, publish, or roll back.
 - Files the user adds through Apps AI or `scalev files upload` go to Preview storage. Copy one to Production with `scalev files copy-to-production KEY`.
 - Ship images and other files the app always needs as static files in the build instead.
-- To let browsers keep a file that every visitor may see, such as a blog image, return it with `Cache-Control: public, max-age=86400` and an `ETag`, and answer `If-None-Match` with 304. Never send these headers for private files, or for responses that depend on who is signed in. Production keeps such a file in the visitor's browser for at most a day. See the caching rule in `hosting.md`.
+- To let browsers keep a file that every visitor may see, such as a blog image, return it with `Cache-Control: public, max-age=86400` and an `ETag`, and answer `If-None-Match` with 304. Never send these headers for private files, or for responses that depend on who is signed in. Production keeps such a file in the visitor's browser for at most a day, and may also serve it from Scalev's shared cache for up to an hour without running your route. A deleted file can keep loading until then, so give a replaced file a new key, for example one that includes a version or hash, instead of overwriting it. See the caching rule in `hosting.md`.
 
 ## Secrets
 
