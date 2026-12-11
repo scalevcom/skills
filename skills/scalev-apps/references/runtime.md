@@ -48,10 +48,6 @@ Use `this.env.FILES`, a private Cloudflare R2 bucket: `put(key, body)`, `get(key
 
 Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value and a Production value, which the user sets under **Settings → Secrets** on the project page or with `scalev secrets set NAME`. Never write a value into code or files, and never ask the user to paste one into chat.
 
-## AI models
-
-Scalev doesn't give hosted apps an `AI` binding, so `this.env.AI` is undefined on Preview and Production. Call a model provider's API from `App`, with its API key stored as a secret.
-
 ## Local development
 
 `scalev dev` runs the build, `App`, SQLite, and file storage on your computer, and keeps their data in `.scalev/`. Hosted secrets aren't available locally, so code that needs a secret should report clearly when it's missing.

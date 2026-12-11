@@ -6,6 +6,8 @@ For a new interactive app, default to React. When a frontend build step is avail
 
 A browser-only app can be served entirely as static assets. For shared data, authenticated actions, or private API keys, use a Worker with a named `App` class that extends `DurableObject`. Handle API requests in its `fetch` method, keep persistent records in `this.ctx.storage.sql`, and read server-side secrets from `this.env.KEY_NAME`. Authenticate actions that access private data or spend API credit.
 
+Scalev doesn't provide an AI binding, so `this.env.AI` is undefined in the Apps AI draft, on Preview, and on Production. For AI features, call a model provider's API from `App` with the provider's API key in a secret, and authenticate or rate-limit the routes that call it. Secrets reach only Preview and Production, so test these features there. When a provider call fails, return an error status with a useful message and show it in the app; never substitute canned or sample output.
+
 When integrating a Scalev feature or API, find and read its guide in https://dev.scalev.com/llms.txt before implementing it. Use live store data and surface setup or loading errors instead of substituting sample products.
 
 ## Hosting rules
