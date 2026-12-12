@@ -2,6 +2,8 @@
 
 A static app needs only its built files. Server code runs on Cloudflare Workers, in a Durable Object class named `App` exported from the file that `worker` names in `scalev.json`.
 
+`App` gets SQLite, file storage and secrets, described below. Other Cloudflare bindings such as D1, KV, Queues and Workers AI aren't available, and Scalev ignores bindings declared in `wrangler.toml` or `wrangler.jsonc`, so names like `this.env.DB` are undefined. Keep data in SQLite and files in `FILES`.
+
 ## The App class
 
 ```js

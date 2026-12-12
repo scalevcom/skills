@@ -10,7 +10,7 @@
 
 ### With the Scalev CLI
 
-Scalev CLI 0.6.0 or later installs `scalev-apps` into a project when you run `scalev init`, `scalev link`, or `scalev git clone`. It writes the skill to `.claude/skills/scalev-apps` for Claude Code and `.agents/skills/scalev-apps` for Codex, Cursor, and other agents, and replaces it when you update the CLI.
+Scalev CLI 0.7.0 or later installs `scalev-apps` into a project when you run `scalev init`, `scalev link`, or `scalev git clone`. It writes the skill to `.claude/skills/scalev-apps` for Claude Code and `.agents/skills/scalev-apps` for Codex, Cursor, and other agents, and replaces it when you update the CLI.
 
 ```sh
 npm install -g @scalev/cli@latest
