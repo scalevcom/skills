@@ -42,3 +42,5 @@ This repository is published automatically from Scalev's codebase, so pull reque
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The Scalev Apps skill includes [managed scheduled jobs](skills/scalev-apps/references/schedules.md), local testing and hosting usage guidance.

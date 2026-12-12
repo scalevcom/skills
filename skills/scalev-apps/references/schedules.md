@@ -1,0 +1,66 @@
+# Scheduled jobs
+
+Declare recurring work in `scalev.json`. Keep object-specific reminders on the object's own alarm. Use a named function export on the configured Worker entry, even with an `App` class. For a daily Jakarta report that touches real accounts, choose Production only.
+
+```json
+{
+  "version": 1,
+  "worker": "src/worker.js",
+  "schedules": [
+    {
+      "name": "daily-report",
+      "handler": "dailyReport",
+      "cron": "0 8 * * *",
+      "timezone": "Asia/Jakarta",
+      "environments": ["production"]
+    }
+  ]
+}
+```
+
+```js
+import { DurableObject } from "cloudflare:workers";
+
+export class App extends DurableObject {
+  record(date) {
+    const sql = this.ctx.storage.sql;
+    sql.exec("CREATE TABLE IF NOT EXISTS reports (day TEXT PRIMARY KEY)");
+    sql.exec("INSERT OR IGNORE INTO reports (day) VALUES (?)", date);
+  }
+
+  async fetch() {
+    return new Response("Report service");
+  }
+}
+
+export async function dailyReport(event, env) {
+  const date = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta"
+  }).format(new Date(event.scheduledTime));
+  await env.APP.getByName("main").record(date);
+}
+```
+
+The event includes `name`, `runId`, `scheduledTime` (UTC ISO string), `environment` and `trigger` (`scheduled` or `manual`). Use `env.FILES`, the target environment's secrets and `env.APP` or your declared object bindings. Use a business key like the report date for idempotent external effects. A fresh manual run gets a new run ID. Await all work. Never expose a route to start jobs or log credentials.
+
+Use a unique name beginning with a letter and up to 64 letters, digits, underscores or hyphens. Use five cron fields and a valid IANA time zone (default UTC). Occurrences must be at least five minutes apart. Missing local times are skipped and repeated times run once. Maximum five schedules per environment. Both environments activate by default on deployment, including automatic Preview. Never point Preview at real recipients unless explicitly requested.
+
+Estimate 30 days of runs × 4 requests × enabled environments before deployment. Every five minutes uses 34,560 per environment or 69,120 for both out of 100,000 monthly hosting requests shared by all apps and visitors in the business. Exhaustion blocks visitor traffic. No Volt charge. A failed dispatch costs four too. Skips are free. Limits are 50 ms CPU, 50 subrequests and 60 seconds elapsed.
+
+## Check and operate
+
+Run locally first. Local storage is separate and local testing costs zero hosting requests. Local and private Apps AI drafts do not run automatically. Choose the hosted environment explicitly. These are individual commands. Only run mutations the user requested.
+
+```sh
+scalev schedules run daily-report --local
+scalev schedules list --env preview
+scalev schedules list --env production --json
+scalev schedules pause daily-report --env production
+scalev schedules run daily-report --env production --idempotency-key report-check-1
+scalev schedules history daily-report --env production --json
+scalev schedules resume daily-report --env production
+```
+
+In the dashboard, open **Schedule**, select the environment and find the Task. Use **Pause** or **Resume** for automatic runs. **Run now** works once even when the Task is **Paused**. Use **Refresh** to check the latest status.
+
+Reuse the same idempotency key for the same intent if the response is lost. Inspect seven days of history and authorized server logs before repeating uncertain work. Missed or overlapping runs are skipped and handlers are never retried automatically. Pause survives a redeploy by name. Publishing or rolling back uses the exact build. Removal, unpublishing or archiving stops the corresponding schedules. A plan downgrade suspends runs but still allows reading and pausing.

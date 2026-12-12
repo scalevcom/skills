@@ -1,6 +1,6 @@
 ---
 name: scalev-apps
-description: Build, run locally, and deploy apps on Scalev Apps with the Scalev CLI. Use when a folder has a scalev.json file, when the user mentions Scalev Apps, Apps AI, or a Scalev Preview, or when you need to deploy to Preview, share a Preview link, or prepare a Production release on Scalev.
+description: Build apps, configure recurring scheduled jobs, test locally and deploy apps on Scalev Apps with the Scalev CLI. Use when a folder has a scalev.json file, when the user mentions Scalev Apps, Apps AI, or a Scalev Preview, or when you need to deploy to Preview, share a Preview link, or prepare a Production release on Scalev.
 ---
 
 # Scalev Apps
@@ -28,6 +28,8 @@ Run every command from the project folder.
 3. Run the app with `scalev dev`, at `http://localhost:8792` by default, and test it there. Local data stays in `.scalev/`.
 4. Commit each finished change to Git. If the folder has the project's Git remote (`scalev`, or GitHub when the project is connected to it), push so Apps AI and the team get the change. A push changes Preview only when the project has **Deploy otomatis ke Preview** turned on.
 5. When the user asks for a hosted Preview, run `scalev deploy --json` and reply with the link as `[Open Preview](PREVIEW_URL)`. While a deployment is in progress, Preview answers HTTP 503 with "Application update in progress". Preview is private. The user opens it with **Buka Preview** on the project page, or you run `scalev preview open` to open it in their browser. To check pages and API routes yourself, run `scalev preview fetch PATH`; for scripts and test runners, see [Open Preview](references/cli.md#open-preview). These commands use your Scalev login, so never ask the user for an access code. To check a deployment, use `scalev health --env preview --json` and `scalev logs --env preview`.
+
+For recurring work, read [Scheduled jobs](references/schedules.md) before changing the app. Explain the projected hosting usage and any external effects before a deploy or an automatic Preview push. Use CLI 0.9.0 or later for schedules.
 
 ## Rules
 

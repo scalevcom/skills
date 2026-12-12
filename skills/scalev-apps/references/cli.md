@@ -11,6 +11,7 @@ Run commands from the project folder. Add `--json` for structured output. `scale
 | `assets` | The folder the build writes static files to. Defaults to `dist`. |
 | `worker` | Optional. The server entry file, which exports the `App` class. Leave it out for a static app. |
 | `handler` | Optional, CLI 0.8.0 or later. `"worker"` sends requests that aren't files to the worker's default export instead of the `App` object named `main`. |
+| `schedules` | Optional, CLI 0.9.0+. Array of [scheduled jobs](schedules.md) with a name, handler export, cron and optional timezone and environments. |
 | `durableObjects` | Optional, CLI 0.8.0 or later. Your Durable Object classes, as binding name to exported class, such as `{ "ROOMS": "ChatRoom" }`. See [Runtime](runtime.md#your-own-durable-objects). |
 | `compatibilityDate` | Optional. The Cloudflare Workers compatibility date. |
 | `project_id`, `business`, `api` | Added by `scalev link`. |
@@ -93,3 +94,17 @@ await page.goto(login_url);
 ```
 
 Don't set the token as a page-wide browser header: the browser would send it to every other site the page loads. Resetting the access code under **Bagikan Preview** on the project page revokes every link and token.
+
+## Scheduled jobs
+
+```sh
+scalev schedules run daily-report --local
+scalev schedules list --env preview
+scalev schedules list --env production --json
+scalev schedules pause daily-report --env production
+scalev schedules run daily-report --env production --idempotency-key report-check-1
+scalev schedules history daily-report --env production --json
+scalev schedules resume daily-report --env production
+```
+
+Use `--page-size` and either `--next-cursor` or `--previous-cursor` for older or newer runs. See [Scheduled jobs](schedules.md) before running real tasks.

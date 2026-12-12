@@ -108,3 +108,7 @@ Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value a
 - Each request can use up to 50 ms of CPU time and 50 subrequests, such as `fetch` calls. Calls to your own Durable Objects don't count as subrequests.
 - A business gets 100,000 hosting requests per calendar month (UTC), across Preview and Production of all its apps. A WebSocket counts as one request when it connects. After that, its apps answer HTTP 429 until the next month.
 - A deployment uploads at most 20 MiB and 5,000 files.
+
+## Recurring background work
+
+Use [scheduled jobs](schedules.md) for recurring project tasks. The handler receives `(event, env)` outside the object's `fetch` method. Call `env.APP.getByName("main")` or your declared namespace. An individual object's `alarm()` remains independent and can still run object-specific reminders.

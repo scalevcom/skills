@@ -11,3 +11,7 @@ Set this up only when the user asks, after the first Preview works. Both workflo
 5. After a run, the job summary has the Preview and Production links.
 
 Both workflows share the project's deployment queue. They don't run for pull requests from forks. Tell the user to run them only on trusted branches and to protect `main` with checks and reviews. The key can be revoked or rotated in Scalev at any time.
+
+## Deploying schedules
+
+Use CLI 0.9.0 or newer to include [scheduled jobs](schedules.md). A push can immediately activate Preview jobs. Estimate usage and select environments before pushing. Promote the exact verified Preview artifact to Production. Keep merchant schedules in `scalev.json` and avoid adding a second timer in GitHub Actions.

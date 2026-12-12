@@ -22,7 +22,16 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm install --global @scalev/cli@0.8.0
+      - name: Install the Scalev CLI
+        shell: bash
+        run: |-
+          if [[ "$(npm view @scalev/cli@0.9.0 version)" == "0.9.0" ]]; then
+            npm install --global @scalev/cli@0.9.0
+          else
+            # During rollout only legacy projects can safely use the previous release.
+            node -e 'if (require("./scalev.json").schedules) throw Error("Scheduled jobs require @scalev/cli 0.9.0. Retry after publication.")'
+            npm install --global @scalev/cli@0.8.0
+          fi
       - name: Build and deploy preview
         env:
           SCALEV_API_KEY: ${{ secrets.SCALEV_API_KEY }}
