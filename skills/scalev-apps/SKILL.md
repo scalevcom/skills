@@ -24,7 +24,7 @@ Run every command from the project folder.
 ## Build and deploy
 
 1. Read [Stack and hosting rules](references/hosting.md) before you write code. Scalev changes some request headers, cookies, and caching, and Preview is private.
-2. For server code, follow [Runtime](references/runtime.md): the `App` Durable Object, SQLite, file storage, and secrets.
+2. For server code, follow [Runtime](references/runtime.md): the `App` Durable Object or your own Durable Objects, SQLite, file storage, and secrets.
 3. Run the app with `scalev dev`, at `http://localhost:8792` by default, and test it there. Local data stays in `.scalev/`.
 4. Commit each finished change to Git. If the folder has the project's Git remote (`scalev`, or GitHub when the project is connected to it), push so Apps AI and the team get the change. A push changes Preview only when the project has **Deploy otomatis ke Preview** turned on.
 5. When the user asks for a hosted Preview, run `scalev deploy --json` and reply with the link as `[Open Preview](PREVIEW_URL)`. While a deployment is in progress, Preview answers HTTP 503 with "Application update in progress". Preview is private. The user opens it with **Buka Preview** on the project page, or you run `scalev preview open` to open it in their browser. To check pages and API routes yourself, run `scalev preview fetch PATH`; for scripts and test runners, see [Open Preview](references/cli.md#open-preview). These commands use your Scalev login, so never ask the user for an access code. To check a deployment, use `scalev health --env preview --json` and `scalev logs --env preview`.

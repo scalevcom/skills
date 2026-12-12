@@ -4,7 +4,7 @@ For an existing project, keep its framework if it can produce browser-ready asse
 
 For a new interactive app, default to React. When a frontend build step is available, use React, TypeScript, and Vite. For a simple form, calculator, or content page with little UI state, use plain HTML, CSS, and JavaScript.
 
-A browser-only app can be served entirely as static assets. For shared data, authenticated actions, or private API keys, use a Worker with a named `App` class that extends `DurableObject`. Handle API requests in its `fetch` method, keep persistent records in `this.ctx.storage.sql`, and read server-side secrets from `this.env.KEY_NAME`. Authenticate actions that access private data or spend API credit.
+A browser-only app can be served entirely as static assets. For shared data, authenticated actions, or private API keys, use a Worker with a named `App` class that extends `DurableObject`, or your own Durable Object classes when data splits naturally by room, document or customer (see [Runtime](runtime.md#your-own-durable-objects)). Handle API requests in its `fetch` method, keep persistent records in `this.ctx.storage.sql`, and read server-side secrets from `this.env.KEY_NAME`. Authenticate actions that access private data or spend API credit.
 
 Scalev doesn't provide an AI binding, so `this.env.AI` is undefined in the Apps AI draft, on Preview, and on Production. For AI features, call a model provider's API from `App` with the provider's API key in a secret, and authenticate or rate-limit the routes that call it. Secrets reach only Preview and Production, so test these features there. When a provider call fails, return an error status with a useful message and show it in the app; never substitute canned or sample output.
 

@@ -1,8 +1,11 @@
 # Runtime
 
-A static app needs only its built files. Server code runs on Cloudflare Workers, in a Durable Object class named `App` exported from the file that `worker` names in `scalev.json`.
+A static app needs only its built files. Server code runs on Cloudflare Workers, from the file that `worker` names in `scalev.json`. It has two shapes:
 
-`App` gets SQLite, file storage and secrets, described below. Other Cloudflare bindings such as D1, KV, Queues and Workers AI aren't available, and Scalev ignores bindings declared in `wrangler.toml` or `wrangler.jsonc`, so names like `this.env.DB` are undefined. Keep data in SQLite and files in `FILES`.
+- **One `App` object** (the default): export a Durable Object class named `App`, and every request that isn't a file goes to the `App` object named `main`. Start here for small apps.
+- **Your own Durable Objects** (CLI 0.8.0 or later): set `"handler": "worker"` and declare classes under `durableObjects`. Requests go to the worker's default export, which sends each one to the object it belongs to, such as one object per chat room, document or customer. Use this when one database would be shared by too many visitors, or when you need WebSockets per room.
+
+Server code gets SQLite in every Durable Object, plus file storage, secrets and the bindings you declare, all described below. Other Cloudflare bindings such as D1, KV, Queues and Workers AI aren't available, and Scalev ignores bindings declared in `wrangler.toml` or `wrangler.jsonc`, so names like `this.env.DB` are undefined. Keep data in Durable Object SQLite and files in `FILES`.
 
 ## The App class
 
@@ -31,8 +34,53 @@ export class App extends DurableObject {
 ```
 
 - A request for a file in the build output gets that file. Every other request goes to `App.fetch`.
-- One instance of `App` handles every request, so all visitors share its database.
+- One instance of `App` handles every request, so all visitors share its database. One object handles about 1,000 requests per second; past that, move to your own Durable Objects.
 - Dependencies must run in the Workers runtime. Node.js servers such as Express don't run; port their request handlers to `App.fetch` or host them elsewhere.
+
+## Your own Durable Objects
+
+```json
+{
+  "worker": "src/worker.js",
+  "handler": "worker",
+  "durableObjects": { "ROOMS": "ChatRoom" }
+}
+```
+
+```js
+import { DurableObject } from "cloudflare:workers";
+
+export class ChatRoom extends DurableObject {
+  async fetch(request) {
+    return Response.json({ room: this.ctx.id.name });
+  }
+  async post(text) {
+    this.ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS messages (body TEXT)");
+    this.ctx.storage.sql.exec("INSERT INTO messages VALUES (?)", text);
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const room = new URL(request.url).pathname.split("/")[2] || "lobby";
+    if (request.method === "POST") {
+      await env.ROOMS.getByName(room).post(await request.text());
+      return new Response(null, { status: 204 });
+    }
+    return env.ROOMS.getByName(room).fetch(request);
+  },
+};
+```
+
+- `durableObjects` maps a binding name to a class the worker file exports. Binding names use capital letters, digits and underscores. `APP`, `VIBE_APP`, `ASSETS`, `AI`, `FILES` and names starting with `SCALEV_` are reserved, and a binding can't share its name with a secret.
+- Each binding reaches any number of objects. `env.ROOMS.getByName(name)` returns the object for that name, creating it on first use. `idFromName`, `newUniqueId`, `idFromString` and `get` work too. Inside an object, `this.ctx.id.name` is its name.
+- Every object has its own SQLite database, holding up to 10 GB. Objects run independently, so the app scales with the number of objects.
+- Call an object's methods directly, as `post` above, or forward the request with `fetch`.
+- `this.ctx.storage.setAlarm(time)` runs the object's `alarm()` method later. Use it for reminders, cleanup and retries.
+- For WebSockets, answer the upgrade inside an object with `this.ctx.acceptWebSocket(socket)` and handle `webSocketMessage(socket, message)`. The object can sleep between messages without dropping connections.
+- If the worker exports `App`, it stays available as `env.APP`.
+- Removing a class from `durableObjects` keeps its data. Requests to its objects answer HTTP 410 until you add the class back, and then its data returns. Rolling back works the same way. Renaming or deleting a class and its data isn't available yet.
+- `scalev init --template durable-objects` creates a chat app with this pattern.
 
 ## SQLite
 
@@ -53,10 +101,10 @@ Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value a
 
 ## Local development
 
-`scalev dev` runs the build, `App`, SQLite, and file storage on your computer, and keeps their data in `.scalev/`. Hosted secrets aren't available locally, so code that needs a secret should report clearly when it's missing.
+`scalev dev` runs the build, `App`, your Durable Objects, SQLite, and file storage on your computer, and keeps their data in `.scalev/`. Hosted secrets aren't available locally, so code that needs a secret should report clearly when it's missing.
 
 ## Limits
 
-- Each request can use up to 50 ms of CPU time and 50 subrequests, such as `fetch` calls.
-- A business gets 100,000 hosting requests per calendar month (UTC), across Preview and Production of all its apps. After that, its apps answer HTTP 429 until the next month.
+- Each request can use up to 50 ms of CPU time and 50 subrequests, such as `fetch` calls. Calls to your own Durable Objects don't count as subrequests.
+- A business gets 100,000 hosting requests per calendar month (UTC), across Preview and Production of all its apps. A WebSocket counts as one request when it connects. After that, its apps answer HTTP 429 until the next month.
 - A deployment uploads at most 20 MiB and 5,000 files.

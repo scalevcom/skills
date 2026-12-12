@@ -10,6 +10,8 @@ Run commands from the project folder. Add `--json` for structured output. `scale
 | `build` | The command that builds the app, such as `npm run build`. |
 | `assets` | The folder the build writes static files to. Defaults to `dist`. |
 | `worker` | Optional. The server entry file, which exports the `App` class. Leave it out for a static app. |
+| `handler` | Optional, CLI 0.8.0 or later. `"worker"` sends requests that aren't files to the worker's default export instead of the `App` object named `main`. |
+| `durableObjects` | Optional, CLI 0.8.0 or later. Your Durable Object classes, as binding name to exported class, such as `{ "ROOMS": "ChatRoom" }`. See [Runtime](runtime.md#your-own-durable-objects). |
 | `compatibilityDate` | Optional. The Cloudflare Workers compatibility date. |
 | `project_id`, `business`, `api` | Added by `scalev link`. |
 
@@ -21,7 +23,7 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 | --- | --- |
 | `scalev login --business BUSINESS_ID` | Signs in through the browser. |
 | `scalev whoami` | Shows who is signed in. |
-| `scalev init --template static` or `--template sqlite` | Creates a starter app in an empty folder. |
+| `scalev init --template static`, `--template sqlite` or `--template durable-objects` | Creates a starter app in an empty folder. `durable-objects` (0.8.0 or later) is a chat with one Durable Object per room. |
 | `scalev link --project PROJECT_ID` | Connects the folder to a project and installs this skill. `scalev link --name "My app"` creates a project instead. |
 | `scalev git clone --project PROJECT_ID` | Clones the project's source into a new folder and installs this skill there. Add `--directory DIR` to choose the folder. |
 | `scalev git remote add --project PROJECT_ID` | Adds the project as the `scalev` remote of an existing repository. Then run `git push -u scalev HEAD:main`. |
