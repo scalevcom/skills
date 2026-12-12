@@ -11,7 +11,7 @@ The Scalev CLI installs this skill and replaces it when the CLI is updated, so d
 
 ## Set up the project
 
-1. Check the CLI with `scalev --version`. It needs version 0.7.0 or newer and Node.js 22 or newer. Update it with `npm install -g @scalev/cli@latest`.
+1. Check the CLI with `scalev --version`. It needs version 0.8.0 or newer and Node.js 22 or newer. Update it with `npm install -g @scalev/cli@latest`.
 2. Check sign-in with `scalev whoami`. If it fails, ask the user for the login command on the project page, `scalev login --business BUSINESS_ID`. It opens a browser, so ask the user to finish signing in.
 3. Find the project. A linked folder has `project_id` in `scalev.json`. Otherwise, ask the user for the project ID, then:
    - To work on the project's existing source, including Apps AI's commits, run `scalev git clone --project PROJECT_ID` and work in the new folder.
