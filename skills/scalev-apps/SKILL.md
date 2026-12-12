@@ -11,7 +11,7 @@ The Scalev CLI installs this skill and replaces it when the CLI is updated, so d
 
 ## Set up the project
 
-1. Check the CLI with `scalev --version`. It needs version 0.6.0 or newer and Node.js 22 or newer. Update it with `npm install -g @scalev/cli@latest`.
+1. Check the CLI with `scalev --version`. It needs version 0.7.0 or newer and Node.js 22 or newer. Update it with `npm install -g @scalev/cli@latest`.
 2. Check sign-in with `scalev whoami`. If it fails, ask the user for the login command on the project page, `scalev login --business BUSINESS_ID`. It opens a browser, so ask the user to finish signing in.
 3. Find the project. A linked folder has `project_id` in `scalev.json`. Otherwise, ask the user for the project ID, then:
    - To work on the project's existing source, including Apps AI's commits, run `scalev git clone --project PROJECT_ID` and work in the new folder.
@@ -23,16 +23,16 @@ Run every command from the project folder.
 
 ## Build and deploy
 
-1. Read [Stack and hosting rules](references/hosting.md) before you write code. Scalev changes some request headers, cookies, and caching, and Preview asks for a password.
+1. Read [Stack and hosting rules](references/hosting.md) before you write code. Scalev changes some request headers, cookies, and caching, and Preview is private.
 2. For server code, follow [Runtime](references/runtime.md): the `App` Durable Object, SQLite, file storage, and secrets.
 3. Run the app with `scalev dev`, at `http://localhost:8792` by default, and test it there. Local data stays in `.scalev/`.
 4. Commit each finished change to Git. If the folder has the project's Git remote (`scalev`, or GitHub when the project is connected to it), push so Apps AI and the team get the change. A push changes Preview only when the project has **Deploy otomatis ke Preview** turned on.
-5. When the user asks for a hosted Preview, run `scalev deploy --json` and reply with the link as `[Open Preview](PREVIEW_URL)`. While a deployment is in progress, Preview answers HTTP 503 with "Application update in progress". Preview asks for a password, which the user shares with **Bagikan Preview** on the project page. To check a deployment, use `scalev health --env preview --json` and `scalev logs --env preview`. If the user wants you to call Preview, follow [Call Preview with curl](references/cli.md#call-preview-with-curl).
+5. When the user asks for a hosted Preview, run `scalev deploy --json` and reply with the link as `[Open Preview](PREVIEW_URL)`. While a deployment is in progress, Preview answers HTTP 503 with "Application update in progress". Preview is private. The user opens it with **Buka Preview** on the project page, or you run `scalev preview open` to open it in their browser. To check pages and API routes yourself, run `scalev preview fetch PATH`; for scripts and test runners, see [Open Preview](references/cli.md#open-preview). These commands use your Scalev login, so never ask the user for an access code. To check a deployment, use `scalev health --env preview --json` and `scalev logs --env preview`.
 
 ## Rules
 
 - Never publish, roll back, or take Production offline unless the user asks for that action. Then publish the Preview build they reviewed with `scalev publish --deployment DEPLOYMENT_ID`.
-- Never put API keys, tokens, or passwords in code, files, Git, or chat. Read them from `this.env.NAME` in server code, tell the user each name, and let them enter the values under **Settings → Secrets** on the project page or with `scalev secrets set NAME`.
+- Never put API keys, tokens, or other credentials in code, files, Git, or chat. Read them from `this.env.NAME` in server code, tell the user each name, and let them enter the values under **Settings → Secrets** on the project page or with `scalev secrets set NAME`.
 - Keep `.scalev/`, local databases, and `.env` files out of Git.
 - Use URLs relative to `document.baseURI` for browser requests and links, so one build works on Preview, the Scalev address, and a custom domain.
 - To deploy from GitHub Actions, follow [GitHub Actions](references/github-actions.md). Don't add a workflow that deploys on every push.

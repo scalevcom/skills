@@ -66,17 +66,28 @@ The `secrets` commands need `scalev login --with-secrets --business BUSINESS_ID`
 | `scalev secrets set NAME --env preview` | Replaces one environment's value. |
 | `scalev secrets delete NAME` | Deletes the secret from both environments. |
 
-## Call Preview with curl
+## Open Preview
 
-Preview needs a session, so start one with the password first. Let the user type the password when `read` waits; it isn't shown or saved in the shell history.
+Preview is private. These commands open it with your Scalev login, or with a `SCALEV_API_KEY` that has Apps Deploy access, so nobody types an access code.
+
+| Command | What it does |
+| --- | --- |
+| `scalev preview open [PATH]` | Opens Preview in the user's browser with a link that works once, within 5 minutes. `--json` prints `login_url` without opening a browser. |
+| `scalev preview fetch PATH` | Calls Preview and prints the response body. The HTTP status goes to stderr. Add `--method M`, `--data '…'` or `--data @FILE`, `--header "Name: value"`, `--include`, `--fail`, or `--json`. Redirects aren't followed. |
+| `scalev preview token --json` | Prints a one-hour token and its header, `X-Scalev-Preview-Access`. |
+
+Scripts can send the token with curl:
 
 ```sh
-APP_URL=https://PREVIEW_HOST
-read -rs PREVIEW_PASSWORD
-curl --silent --output /dev/null --cookie-jar preview.cookies \
-  --get --data-urlencode "preview_password=$PREVIEW_PASSWORD" "$APP_URL/"
-curl --fail --cookie preview.cookies "$APP_URL/api/notes"
-rm preview.cookies
+TOKEN=$(scalev preview token)
+curl --fail -H "X-Scalev-Preview-Access: $TOKEN" "https://PREVIEW_HOST/api/notes"
 ```
 
-The session lasts one hour.
+A browser test runner such as Playwright signs in with the login link, then browses normally:
+
+```js
+const { login_url } = JSON.parse(execSync('scalev preview open / --json', { encoding: 'utf8' }));
+await page.goto(login_url);
+```
+
+Don't set the token as a page-wide browser header: the browser would send it to every other site the page loads. Resetting the access code under **Bagikan Preview** on the project page revokes every link and token.
