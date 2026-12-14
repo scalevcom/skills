@@ -39,6 +39,8 @@ For recurring work, read [Scheduled jobs](references/schedules.md) before changi
 - Use URLs relative to `document.baseURI` for browser requests and links, so one build works on Preview, the Scalev address, and a custom domain.
 - To deploy from GitHub Actions, follow [GitHub Actions](references/github-actions.md). Don't add a workflow that deploys on every push.
 
+Use the server-side EMAIL binding for transactional email. See [hosting](references/hosting.md) for verification, Preview and event handling.
+
 ## More
 
 - [CLI commands](references/cli.md): `scalev.json`, deploy output, monitoring and logs, files, secrets, Git, and calling Preview with curl.

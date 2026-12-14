@@ -28,3 +28,37 @@ Scalev serves each app on its own hostname. These rules apply on Preview and Pro
 ## Recurring work
 
 Use managed schedules in `scalev.json` for recurring work. Export a named async function from the Worker entry. Reserve `/.scalev/schedule` for internal dispatch. A job has no browser or public URL dependency. Deploying or automatically updating Preview activates new jobs by default. Prefer Production only for customer contact, payments and other external changes. Explain the 30-day estimate before deploying. Each dispatch uses four shared requests including failures. Every five minutes in both environments uses 69,120 of 100,000 and can block visitors. See [Scheduled jobs](schedules.md).
+
+## Send transactional email
+
+Use the server-side `EMAIL` binding in a Worker fetch handler, in a scheduled handler, or as `this.env.EMAIL` during the main App Durable Object's fetch. Scalev supplies the business, project and environment. Never put provider credentials in project secrets. Authenticate the initiating user, check the recipient belongs to the action and rate-limit public forms. Keep the same idempotency key when retrying the same request.
+
+```js
+const receipt = await env.EMAIL.send({
+  to: booking.email,
+  subject: "Booking confirmed",
+  text: "Your booking is confirmed.",
+  idempotencyKey: "booking-confirmed-" + booking.id
+})
+```
+
+Render your own HTML. Supply `html`, `text` or both. Optional fields are `replyTo`, `from` and `scheduledAt` (a future ISO timestamp within seven days in Production). Send to one recipient at a time. Save the returned `id` to connect subsequent delivery events. A queued message can still bounce.
+
+- Local development simulates acceptance without external delivery. Hosted Preview and the editor capture messages in **Apps → your project → Email → Preview** for 24 hours. No provider receives them and they cost nothing. Omit scheduling in Preview.
+- Production sends real mail. Omit `from` to use `noreply@send.scalev.app`, limited to 25 real recipients per business per UTC day across all projects and API keys. Each real recipient uses one available SES credit or 4 Volt, unless billing is exempt.
+- To use `Bookings <hello@mail.example.org>`, add and verify `mail.example.org` in **Apps → your project → Email**. The same identity works across Mailev and every Apps project in the business. The verified sender allowance starts at 1,000 recipients per business per UTC day.
+- Use `delivered@scalev.test`, `bounced@scalev.test` and `complained@scalev.test` for free simulations. Inspect the timeline in logs. Simulations leave suppression lists unchanged and do not trigger real callbacks.
+
+Export a named handler from your main server module to receive your own project's Production events. Acknowledge duplicate event IDs without repeating side effects. Use `event.data.id` for the email ID.
+
+```js
+export async function onEmailEvent(event, env) {
+  if (event.type === "email.bounced") {
+    await flagFailedDelivery(env, event.data.id, event.id)
+  }
+}
+```
+
+The handler receives events only for the project and environment that sent the email. Each invocation counts as one hosting request. Your business can also subscribe to email events through regular webhooks. Never use email opens as proof of identity.
+
+In Apps AI, use `email_status` to check sender availability and `send_test_email` to deliver a sample to the private Preview inbox. Never use customer data for an example.
