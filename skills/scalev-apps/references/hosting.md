@@ -10,6 +10,13 @@ Scalev doesn't provide an AI binding, so `this.env.AI` is undefined in the Apps 
 
 When integrating a Scalev feature or API, find and read its guide in https://dev.scalev.com/llms.txt before implementing it. Use live store data and surface setup or loading errors instead of substituting sample products.
 
+## Fast first render
+
+- For public pages, aim for readable content within a second on a good connection. Include the headline and initial content in the HTML when possible. Inline minimal critical CSS and theme setup if the site's security policy allows. Defer nonessential scripts.
+- Avoid CSS `@import` for remote fonts. Use system fallbacks and bundle licensed WOFF2 fonts as static assets with `font-display: swap`. Preload only essential fonts with `crossorigin`. Load any external font stylesheet without blocking rendering.
+- Use responsive images with explicit dimensions. Load the hero image eagerly and lazy-load images below the fold.
+- To diagnose slowness, test cold mobile and desktop loads. Compare TTFB, FCP and LCP in the browser waterfall to separate server and network delays from render blockers. Label simulated timings.
+
 ## Hosting rules
 
 Scalev serves each app on its own hostname. These rules apply on Preview and Production unless a rule says otherwise:
