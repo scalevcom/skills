@@ -2,6 +2,8 @@
 
 Run commands from the project folder. Add `--json` for structured output. `scalev --help` lists every command.
 
+For hosting usage and Volt, see [Hosting and Volt](billing.md). Use `scalev metrics --env preview --range 24h` to inspect activity and **Apps → project → Billing** for the project's charges.
+
 ## scalev.json
 
 | Field | What it does |

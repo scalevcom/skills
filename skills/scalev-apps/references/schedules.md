@@ -45,7 +45,9 @@ The event includes `name`, `runId`, `scheduledTime` (UTC ISO string), `environme
 
 Use a unique name beginning with a letter and up to 64 letters, digits, underscores or hyphens. Use five cron fields and a valid IANA time zone (default UTC). Occurrences must be at least five minutes apart. Missing local times are skipped and repeated times run once. Maximum five schedules per environment. Both environments activate by default on deployment, including automatic Preview. Never point Preview at real recipients unless explicitly requested.
 
-Estimate 30 days of runs × 4 requests × enabled environments before deployment. Every five minutes uses 34,560 per environment or 69,120 for both out of 100,000 monthly hosting requests shared by all apps and visitors in the business. Exhaustion blocks visitor traffic. No Volt charge. A failed dispatch costs four too. Skips are free. Limits are 50 ms CPU, 50 subrequests and 60 seconds elapsed.
+Estimate 30 days of runs × 4 requests × enabled environments before deployment. Every five minutes uses 34,560 requests per environment or 69,120 for both in 30 days. Each app includes 100,000 requests per UTC month across Preview and Production. Additional requests cost Volt and traffic continues. Failures and timeouts count as four requests each. Skips cost zero. Check [hosting and Volt](billing.md) for database and file usage.
+
+Limits are 50 ms CPU, 50 subrequests and 60 seconds elapsed.
 
 ## Check and operate
 

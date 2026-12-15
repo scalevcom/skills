@@ -27,7 +27,11 @@ Scalev serves each app on its own hostname. These rules apply on Preview and Pro
 
 ## Recurring work
 
-Use managed schedules in `scalev.json` for recurring work. Export a named async function from the Worker entry. Reserve `/.scalev/schedule` for internal dispatch. A job has no browser or public URL dependency. Deploying or automatically updating Preview activates new jobs by default. Prefer Production only for customer contact, payments and other external changes. Explain the 30-day estimate before deploying. Each dispatch uses four shared requests including failures. Every five minutes in both environments uses 69,120 of 100,000 and can block visitors. See [Scheduled jobs](schedules.md).
+Use managed schedules in `scalev.json` for recurring work. Export a named async function from the Worker entry. Reserve `/.scalev/schedule` for internal dispatch. A job has no browser or public URL dependency. Deploying or automatically updating Preview activates new jobs by default. Prefer Production only for customer contact, payments and other external changes. Explain the 30-day estimate before deploying. Each dispatch uses four requests, including failures. Every five minutes in both environments uses 69,120 requests in 30 days. See [Scheduled jobs](schedules.md).
+
+## Hosting and Volt
+
+Each project combines hosted Preview and Production. Every UTC month includes 100,000 requests, 100,000 database rows written and 10 hours of active Durable Object time. Storage includes 100 MB of database data and 1 GB of uploaded files, assessed daily. Excess usage costs Volt daily. Crossing the allowance keeps the app online. A business balance that stays negative for seven days can suspend all its apps (HTTP 503). Check the project's **Billing** tab. [Billing details](https://dev.scalev.com/docs/apps-hosting-billing).
 
 ## Send transactional email
 

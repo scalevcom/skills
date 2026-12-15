@@ -106,7 +106,7 @@ Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value a
 ## Limits
 
 - Each request can use up to 50 ms of CPU time and 50 subrequests, such as `fetch` calls. Calls to your own Durable Objects don't count as subrequests.
-- A business gets 100,000 hosting requests per calendar month (UTC), across Preview and Production of all its apps. A WebSocket counts as one request when it connects. After that, its apps answer HTTP 429 until the next month.
+- Each app includes 100,000 requests per UTC month across hosted Preview and Production. A WebSocket counts once when it connects. Additional requests cost Volt. See [hosting and Volt](billing.md) for all five allowances and how to handle a suspension.
 - A deployment uploads at most 20 MiB and 5,000 files.
 
 ## Recurring background work
