@@ -22,14 +22,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Install the Scalev CLI
-        shell: bash
-        run: |-
-          if [[ "$(npm view @scalev/cli@0.9.3 version)" == "0.9.3" ]]; then
-            npm install --global @scalev/cli@0.9.3
-          else
-            npm install --global @scalev/cli@0.9.0
-          fi
+      - run: npm install --global @scalev/cli@0.9.3
       - name: Build and deploy preview
         env:
           SCALEV_API_KEY: ${{ secrets.SCALEV_API_KEY }}
