@@ -12,7 +12,7 @@ For hosting usage and Volt, see [Hosting and Volt](billing.md). Use `scalev metr
 | `build` | The command that builds the app, such as `npm run build`. |
 | `assets` | The folder the build writes static files to. Defaults to `dist`. |
 | `worker` | Optional. The server entry file, which exports the `App` class. Leave it out for a static app. |
-| `handler` | Optional. `"worker"` sends requests that aren't files to the worker's default export instead of the `App` object named `main`. |
+| `handler` | Optional. With `"worker"`, Scalev serves build files first and routes all other requests to the worker's default export. |
 | `schedules` | Optional. Array of [scheduled jobs](schedules.md) with a name, handler export, cron and optional timezone and environments. |
 | `durableObjects` | Optional. Your Durable Object classes, as binding name to exported class, such as `{ "ROOMS": "ChatRoom" }`. See [Runtime](runtime.md#your-own-durable-objects). |
 | `compatibilityDate` | Optional. The Cloudflare Workers compatibility date. |
@@ -24,12 +24,13 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 
 | Command | What it does |
 | --- | --- |
-| `scalev login --business BUSINESS_ID` | Signs in through the browser. |
+| `scalev login` | Approve businesses in the browser. With several, choose one in the terminal. Select or create a project by name. Use `--no-project` to sign in only. |
+| `scalev link` | Choose or create a project using the saved business. An empty folder can start from a template or clone existing source. |
 | `scalev whoami` | Shows who is signed in. |
 | `scalev init --template static`, `--template sqlite` or `--template durable-objects` | Creates a starter app in an empty folder. `durable-objects` is a chat with one Durable Object per room. |
-| `scalev link --project PROJECT_ID` | Connects the folder to a project and installs this skill. `scalev link --name "My app"` creates a project instead. |
+| `scalev link --project PROJECT_ID` | For a known automation target after `scalev login --business BUSINESS_ID`. Connects the folder to a project and installs this skill. `scalev link --name "My app"` creates a project instead. |
 | `scalev git clone --project PROJECT_ID` | Clones the project's source into a new folder and installs this skill there. Add `--directory DIR` to choose the folder. |
-| `scalev git remote add --project PROJECT_ID` | Adds the project as the `scalev` remote of an existing repository. Then run `git push -u scalev HEAD:main`. |
+| `scalev git remote add` | Adds the linked project as the `scalev` remote of an existing repository. Then run `git push -u scalev HEAD:main`. |
 | `scalev skill list` | Lists the official skills available from Scalev. |
 | `scalev skill install scalev-apps` | Downloads this skill. Use another name or `--all` for other skills. Omit the name to use the bundled Apps skill offline. |
 | `scalev skill update` | Refreshes installed project skills. Add `--global` to install or update skills in your home directory. |
@@ -40,10 +41,10 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 | --- | --- |
 | `scalev dev` | Runs the app locally, at `http://localhost:8792` by default. Change the port with `--port`. |
 | `scalev deploy --json` | Builds on this computer, uploads the result, and updates Preview. The output has `deployment_id` and `preview_url`. |
-| `scalev preview --json` | Shows the current Preview without rebuilding. |
+| `scalev preview --json` | Shows the current Preview build and its URL. |
 | `scalev health --env preview --json` | Checks that Preview, or Production with `--env production`, answers. |
 | `scalev metrics --env production --range 24h --json` | Request metrics for that environment. `--range` is `1h`, `24h`, or `7d`. |
-| `scalev logs --env preview` | Recent 5xx responses, exceptions, and console errors. Add `--follow` for a live stream, or filter with `--q`, `--severity`, and `--status`. Needs `scalev login --with-logs --business BUSINESS_ID`. |
+| `scalev logs --env preview` | Recent 5xx responses, exceptions, and console errors. Add `--follow` for a live stream, or filter with `--q`, `--severity`, and `--status`. Needs `scalev login --with-logs --no-project`. |
 | `scalev logs --deployment DEPLOYMENT_ID` | Why a deployment failed. |
 
 ## Only when the user asks
@@ -64,7 +65,7 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 
 ## Secrets
 
-The `secrets` commands need `scalev login --with-secrets --business BUSINESS_ID`. They prompt for values and hide what's typed, so ask the user to run `set` themselves.
+The `secrets` commands need `scalev login --with-secrets --no-project`. They prompt for values and hide what's typed, so ask the user to run `set` themselves.
 
 | Command | What it does |
 | --- | --- |
@@ -79,8 +80,8 @@ Preview is private. These commands open it with your Scalev login, or with a `SC
 
 | Command | What it does |
 | --- | --- |
-| `scalev preview open [PATH]` | Opens Preview in the user's browser with a link that works once, within 5 minutes. `--json` prints `login_url` without opening a browser. |
-| `scalev preview fetch PATH` | Calls Preview and prints the response body. The HTTP status goes to stderr. Add `--method M`, `--data '…'` or `--data @FILE`, `--header "Name: value"`, `--include`, `--fail`, or `--json`. Redirects aren't followed. |
+| `scalev preview open [PATH]` | Opens Preview in the user's browser with a link that works once, within 5 minutes. Use `--json` to print `login_url` for a test runner. |
+| `scalev preview fetch PATH` | Calls Preview and prints the response body. The HTTP status goes to stderr. Add `--method M`, `--data '…'` or `--data @FILE`, `--header "Name: value"`, `--include`, `--fail`, or `--json`. The CLI returns redirect responses directly. |
 | `scalev preview token --json` | Prints a one-hour token and its header, `X-Scalev-Preview-Access`. |
 
 Scripts can send the token with curl:
@@ -97,7 +98,7 @@ const { login_url } = JSON.parse(execSync('scalev preview open / --json', { enco
 await page.goto(login_url);
 ```
 
-Don't set the token as a page-wide browser header: the browser would send it to every other site the page loads. Resetting the access code under **Bagikan Preview** on the project page revokes every link and token.
+Set the header per request. A page-wide header sends the token to every site the page loads. Resetting the access code under **Bagikan Preview** on the project page revokes every link and token.
 
 ## Scheduled jobs
 
