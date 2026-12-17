@@ -8,6 +8,8 @@ Use `scalev apps deployments get ID` and `scalev apps deployments diagnostics ID
 
 In a linked folder, `scalev apps artifacts upload` builds and uploads without deploying. To deploy a selected version to Preview, use `scalev apps deploy --artifact ID`, `scalev apps deploy --commit SHA` or `scalev apps deploy --head` for the default branch. Keep Production publishing separate.
 
+Read `app.id` from `scalev apps get --json` and match it to `app_id` in the `apps` array from `scalev apps usage --json`.
+
 ## scalev.json
 
 | Field | What it does |
@@ -20,7 +22,7 @@ In a linked folder, `scalev apps artifacts upload` builds and uploads without de
 | `schedules` | Optional. Array of [scheduled jobs](schedules.md) with a name, handler export, cron and optional timezone and environments. |
 | `durableObjects` | Optional. Your Durable Object classes, as binding name to exported class, such as `{ "ROOMS": "ChatRoom" }`. See [Runtime](runtime.md#your-own-durable-objects). |
 | `compatibilityDate` | Optional. The Cloudflare Workers compatibility date. |
-| `project_id`, `business`, `api` | Added by `scalev apps link`. |
+| `app_id`, `business`, `api` | Added by `scalev apps link`. The CLI also writes `project_id` for older versions. Both IDs identify the same app. |
 
 Commit `scalev.json` so the team and CI deploy the same app. A deployment uploads at most 20 MiB and 5,000 files. It skips dotfiles, `node_modules`, `AGENTS.md`, and `CLAUDE.md`, and refuses symbolic links and `.sqlite`, `.db`, `.pem`, and `.key` files.
 
