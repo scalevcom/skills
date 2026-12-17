@@ -97,11 +97,11 @@ Use `this.env.FILES`, a private Cloudflare R2 bucket: `put(key, body)`, `get(key
 
 ## Secrets
 
-Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value and a Production value, which the user sets under **Settings → Secrets** on the project page or with `scalev apps secrets set NAME`. Keep secret values out of code, files, and chat. Send the user directly to secure entry.
+Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value and a Production value, which the user sets under **Settings → Secrets** on the app page or with `scalev apps secrets set NAME`. Keep secret values out of code, files, and chat. Send the user directly to secure entry.
 
 ## Local development
 
-`scalev apps dev` runs the build, `App`, your Durable Objects, SQLite, and file storage on your computer, and keeps their data in `.scalev/`. Only hosted environments receive project secrets. Report a missing secret by name when running locally.
+`scalev apps dev` runs the build, `App`, your Durable Objects, SQLite, and file storage on your computer, and keeps their data in `.scalev/`. Only hosted environments receive app secrets. Report a missing secret by name when running locally.
 
 ## Limits
 
@@ -112,4 +112,4 @@ Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value a
 
 ## Recurring background work
 
-Use [scheduled jobs](schedules.md) for recurring project tasks. The handler receives `(event, env)` outside the object's `fetch` method. Call `env.APP.getByName("main")` or your declared namespace. An individual object's `alarm()` remains independent and can still run object-specific reminders.
+Use [scheduled jobs](schedules.md) for recurring app tasks. The handler receives `(event, env)` outside the object's `fetch` method. Call `env.APP.getByName("main")` or your declared namespace. An individual object's `alarm()` remains independent and can still run object-specific reminders.

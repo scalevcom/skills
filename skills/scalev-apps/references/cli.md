@@ -1,10 +1,10 @@
 # CLI commands
 
-Run commands from the project folder. Add `--json` for structured output. Use `scalev apps --help` for commands. Inspect an action with `scalev help apps deploy --json` for usage and API details without executing it. Run `scalev auth status --json` to check the account and business privately. For a different business, confirm the target and prefer a one-time `--business ID`. Switch a saved profile only when asked. Use `scalev update --check` to check for a new CLI and get permission before updating.
+Run commands from the app folder. Add `--json` for structured output. Use `scalev apps --help` for commands. Use `scalev help apps deploy --json` to inspect the command syntax and API details. Run `scalev auth status --json` to check the account and business privately. For a different business, confirm the target and prefer a one-time `--business ID`. Switch a saved profile only when asked. Use `scalev update --check` to check for a new CLI and get permission before updating.
 
-For hosting usage and Volt, see [Hosting and Volt](billing.md). Use `scalev apps metrics --env preview --range 24h` to inspect activity and **Apps → project → Billing** for the project's charges.
+For hosting usage and Volt, see [Hosting and Volt](billing.md). Use `scalev apps metrics --env preview --range 24h` to inspect activity and **Apps → app → Billing** for the app's charges.
 
-Use `scalev apps deployments get ID` and `scalev apps deployments diagnostics ID` for a specific operation. Confirm its target and get approval before `scalev apps deployments retry ID --yes`, which can affect Production. Use `--project PROJECT` outside a linked folder.
+Use `scalev apps deployments get ID` and `scalev apps deployments diagnostics ID` for a specific operation. Confirm its target and get approval before `scalev apps deployments retry ID --yes`, which can affect Production. Use `--app APP_ID` outside a linked folder.
 
 In a linked folder, `scalev apps artifacts upload` builds and uploads without deploying. To deploy a selected version to Preview, use `scalev apps deploy --artifact ID`, `scalev apps deploy --commit SHA` or `scalev apps deploy --head` for the default branch. Keep Production publishing separate.
 
@@ -22,32 +22,32 @@ In a linked folder, `scalev apps artifacts upload` builds and uploads without de
 | `compatibilityDate` | Optional. The Cloudflare Workers compatibility date. |
 | `project_id`, `business`, `api` | Added by `scalev apps link`. |
 
-Commit `scalev.json` so the team and CI deploy the same project. A deployment uploads at most 20 MiB and 5,000 files. It skips dotfiles, `node_modules`, `AGENTS.md`, and `CLAUDE.md`, and refuses symbolic links and `.sqlite`, `.db`, `.pem`, and `.key` files.
+Commit `scalev.json` so the team and CI deploy the same app. A deployment uploads at most 20 MiB and 5,000 files. It skips dotfiles, `node_modules`, `AGENTS.md`, and `CLAUDE.md`, and refuses symbolic links and `.sqlite`, `.db`, `.pem`, and `.key` files.
 
 ## Set up
 
-For project deletion, direct the user to **Apps → Settings → Hapus project** in the dashboard. The user enters the verification code there. For recovery, choose **Sampah → Pulihkan** within 24 hours with a free project slot.
+For app deletion, direct the user to **Apps → Settings → Hapus app** in the dashboard. The user enters the verification code there. For recovery, choose **Sampah → Pulihkan** within 24 hours with a free app slot.
 
 | Command | What it does |
 | --- | --- |
-| `scalev apps setup` | Start here. Sign in if needed, pick a business and choose a project by name or start a new one. The CLI installs this skill. |
-| `scalev apps list` | Lists projects in the current business from any directory. Use `--json` to find IDs. |
+| `scalev apps setup` | Start here. Sign in if needed, pick a business and choose an app by name or start a new one. The CLI installs this skill. |
+| `scalev apps list` | Lists apps in the current business from any directory. Use `--json` to find IDs. |
 | `scalev apps usage --month YYYY-MM` | Shows monthly hosting usage across apps. Omit the month for the current month. |
-| `scalev apps get PROJECT` | Shows the project and recent deployments. |
-| `scalev apps update PROJECT --name NAME --auto-preview false` | Changes one or both settings. Only enable automatic Preview deployment when asked. |
-| `scalev apps versions PROJECT` | Lists commits and uploaded builds. Use `--limit` and `--cursor` to continue. |
-| `scalev apps git info --project PROJECT` | Reads the Git source and sync status. |
-| `scalev apps create` | Name a new project and choose how to start in an empty folder. |
-| `scalev auth login` | Sign in and select a business. Existing project links stay intact. |
-| `scalev apps link` | Choose or create a project using the saved business. An empty folder can start from a template or clone existing source. |
+| `scalev apps get APP_ID` | Shows the app and recent deployments. |
+| `scalev apps update APP_ID --name NAME --auto-preview false` | Changes one or both settings. Only enable automatic Preview deployment when asked. |
+| `scalev apps versions APP_ID` | Lists commits and uploaded builds. Use `--limit` and `--cursor` to continue. |
+| `scalev apps git info --app APP_ID` | Reads the Git source and sync status. |
+| `scalev apps create` | Name a new app and choose how to start in an empty folder. |
+| `scalev auth login` | Sign in and select a business. Existing app links stay intact. |
+| `scalev apps link` | Choose or create an app using the saved business. An empty folder can start from a template or clone existing source. |
 | `scalev auth whoami` | Shows who is signed in. |
 | `scalev apps init --template static`, `--template sqlite` or `--template durable-objects` | Creates a starter app in an empty folder. `durable-objects` is a chat with one Durable Object per room. |
-| `scalev apps link --project PROJECT_ID` | For a known automation target after `scalev auth login --business BUSINESS_ID`. Connects the folder to a project and installs this skill. `scalev apps create --name "My app"` creates a project instead. |
-| `scalev apps git clone --project PROJECT_ID` | Clones the project's source into a new folder and installs this skill there. Add `--directory DIR` to choose the folder. |
-| `scalev apps git remote add` | Adds the linked project as the `scalev` remote of an existing repository. Then run `git push -u scalev HEAD:main`. |
+| `scalev apps link --app APP_ID` | For a known automation target after `scalev auth login --business BUSINESS_ID`. Connects the folder to an app and installs this skill. `scalev apps create --name "My app"` creates an app instead. |
+| `scalev apps git clone --app APP_ID` | Clones the app's source into a new folder and installs this skill there. Add `--directory DIR` to choose the folder. |
+| `scalev apps git remote add` | Adds the linked app as the `scalev` remote of an existing repository. Then run `git push -u scalev HEAD:main`. |
 | `scalev skill list` | Lists the official skills available from Scalev. |
 | `scalev skill install scalev-apps` | Downloads this skill. Use another name or `--all` for other skills. Omit the name to use the bundled Apps skill offline. |
-| `scalev skill update` | Refreshes installed project skills. Add `--global` to install or update skills in your home directory. |
+| `scalev skill update` | Refreshes installed app skills. Add `--global` to install or update skills in your home directory. |
 
 ## Run and deploy
 
@@ -112,7 +112,7 @@ const { login_url } = JSON.parse(execSync('scalev apps preview open / --json', {
 await page.goto(login_url);
 ```
 
-Set the header per request. A page-wide header sends the token to every site the page loads. Resetting the access code under **Bagikan Preview** on the project page revokes every link and token.
+Set the header per request. A page-wide header sends the token to every site the page loads. Resetting the access code under **Bagikan Preview** on the app page revokes every link and token.
 
 ## Scheduled jobs
 

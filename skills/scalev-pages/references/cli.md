@@ -4,7 +4,7 @@ Use this workflow for local HTML Mode development. Run `scalev pages --help` fir
 
 For first setup, ask the user to run `scalev pages setup` in a fresh folder in their terminal. They sign in if needed, pick a business, then choose a page by name and slug and select a saved HTML Mode version, or start a new local draft. Setup installs this skill. It writes `index.html` and, for new pages, `page.json`. It makes no remote edits. Keep existing source and skip steps already done. Builder mode is deprecated.
 
-Run commands from the page directory. No Apps project or `scalev.json` is needed. For an existing Apps login, use `scalev auth login` to authorize both Apps and Pages. For a known business, use `scalev auth login --business BUSINESS_ID` or a scoped `SCALEV_API_KEY` supplied by the environment. Add `--with-page-tracking` at login only to manage tracking records. Keep secrets out of files, arguments and HTML. Use `--json` for automation.
+Run commands from the page directory. For an existing Apps login, use `scalev auth login` to authorize both Apps and Pages. For a known business, use `scalev auth login --business BUSINESS_ID` or a scoped `SCALEV_API_KEY` supplied by the environment. Add `--with-page-tracking` at login only to manage tracking records. Keep secrets out of files, arguments and HTML. Use `--json` for automation.
 
 Check `scalev auth status --json` and `scalev auth scopes` privately before writing. Use `scalev auth businesses` to confirm the target. Switch a saved profile with `scalev auth switch ID` only when asked. Check the CLI with `scalev update --check` and get permission before updating.
 

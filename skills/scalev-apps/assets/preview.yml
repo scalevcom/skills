@@ -6,7 +6,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: scalev-PROJECT_ID
+  group: scalev-APP_ID
   cancel-in-progress: false
 
 jobs:

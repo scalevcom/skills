@@ -1,6 +1,6 @@
 ## Choose the stack
 
-For an existing project, keep its framework if it can produce browser-ready assets. Follow the user's choice of a compatible stack.
+For an existing app, keep its framework if it can produce browser-ready assets. Follow the user's choice of a compatible stack.
 
 For a new interactive app, default to React. When a frontend build step is available, use React, TypeScript, and Vite. For a simple form, calculator, or content page with little UI state, use plain HTML, CSS, and JavaScript.
 
@@ -39,11 +39,11 @@ Use managed schedules in `scalev.json` for recurring work. Export a named async 
 
 ## Hosting and Volt
 
-Each project combines hosted Preview and Production. Every UTC month includes 100,000 requests, 100,000 database rows written and 10 hours of active Durable Object time. Storage includes 100 MB of database data and 1 GB of uploaded files, assessed daily. Excess usage costs Volt daily. Crossing the allowance keeps the app online. A business balance that stays negative for seven days can suspend all its apps (HTTP 503). Check the project's **Billing** tab. [Billing details](https://dev.scalev.com/docs/apps-hosting-billing).
+Each app combines hosted Preview and Production. Every UTC month includes 100,000 requests, 100,000 database rows written and 10 hours of active Durable Object time. Storage includes 100 MB of database data and 1 GB of uploaded files, assessed daily. Excess usage costs Volt daily. Crossing the allowance keeps the app online. A business balance that stays negative for seven days can suspend all its apps (HTTP 503). Check the app's **Billing** tab. [Billing details](https://dev.scalev.com/docs/apps-hosting-billing).
 
 ## Send transactional email
 
-Use the server-side `EMAIL` binding in a Worker fetch handler, in a scheduled handler, or as `this.env.EMAIL` during the main App Durable Object's fetch. Scalev supplies the business, project and environment. Scalev manages provider credentials. Keep them out of project secrets. Authenticate the initiating user, check the recipient belongs to the action and rate-limit public forms. Keep the same idempotency key when retrying the same request.
+Use the server-side `EMAIL` binding in a Worker fetch handler, in a scheduled handler, or as `this.env.EMAIL` during the main App Durable Object's fetch. Scalev supplies the business, app and environment. Scalev manages provider credentials. Keep them out of app secrets. Authenticate the initiating user, check the recipient belongs to the action and rate-limit public forms. Keep the same idempotency key when retrying the same request.
 
 ```js
 const receipt = await env.EMAIL.send({
@@ -56,12 +56,12 @@ const receipt = await env.EMAIL.send({
 
 Render your own HTML. Supply `html`, `text` or both. Optional fields are `replyTo`, `from` and `scheduledAt` (a future ISO timestamp within seven days in Production). Send to one recipient at a time. Save the returned `id` to connect subsequent delivery events. A queued message can still bounce.
 
-- Local development simulates delivery on your computer. Hosted Preview and the editor capture messages in **Apps → your project → Email → Preview** for 24 hours. Test messages stay inside Scalev and cost zero credits and zero Volt. Use immediate delivery in Preview.
-- Production sends real mail. Omit `from` to use `noreply@send.scalev.app`, limited to 25 real recipients per business per UTC day across all projects and API keys. Each real recipient uses one available SES credit or 4 Volt, unless billing is exempt.
-- To use `Bookings <hello@mail.example.org>`, add and verify `mail.example.org` in **Apps → your project → Email**. The same identity works across Mailev and every Apps project in the business. The verified sender allowance starts at 1,000 recipients per business per UTC day.
+- Local development simulates delivery on your computer. Hosted Preview and the editor capture messages in **Apps → your app → Email → Preview** for 24 hours. Test messages stay inside Scalev and cost zero credits and zero Volt. Use immediate delivery in Preview.
+- Production sends real mail. Omit `from` to use `noreply@send.scalev.app`, limited to 25 real recipients per business per UTC day across all apps and API keys. Each real recipient uses one available SES credit or 4 Volt, unless billing is exempt.
+- To use `Bookings <hello@mail.example.org>`, add and verify `mail.example.org` in **Apps → your app → Email**. The same identity works across Mailev and every app in the business. The verified sender allowance starts at 1,000 recipients per business per UTC day.
 - Use `delivered@scalev.test`, `bounced@scalev.test` and `complained@scalev.test` for free simulations. Inspect the timeline in logs. Simulations keep suppression lists intact and isolate test events from Production callbacks.
 
-Export a named handler from your main server module to receive your own project's Production events. Apply side effects once per event ID and acknowledge each duplicate. Use `event.data.id` for the email ID.
+Export a named handler from your main server module to receive your own app's Production events. Apply side effects once per event ID and acknowledge each duplicate. Use `event.data.id` for the email ID.
 
 ```js
 export async function onEmailEvent(event, env) {
@@ -71,6 +71,6 @@ export async function onEmailEvent(event, env) {
 }
 ```
 
-The handler receives events only for the project and environment that sent the email. Each invocation counts as one hosting request. Your business can also subscribe to email events through regular webhooks. Use an authenticated session to verify identity. Treat email opens as engagement signals only.
+The handler receives events only for the app and environment that sent the email. Each invocation counts as one hosting request. Your business can also subscribe to email events through regular webhooks. Use an authenticated session to verify identity. Treat email opens as engagement signals only.
 
 In Apps AI, use `email_status` to check sender availability and `send_test_email` to deliver a sample to the private Preview inbox. Use synthetic data only for examples.
