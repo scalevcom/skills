@@ -1,6 +1,6 @@
 {
   "name": "scalev",
-  "description": "Scalev skills for coding agents",
+  "description": "Official Scalev skills for apps, landing pages and checkout flows",
   "owner": {
     "name": "Scalev"
   },
@@ -8,7 +8,18 @@
     {
       "name": "scalev-apps",
       "source": "./",
-      "description": "Build, run, and deploy Scalev Apps with the Scalev CLI"
+      "description": "Build, run, and deploy Scalev Apps with the Scalev CLI",
+      "skills": [
+        "./skills/scalev-apps"
+      ]
+    },
+    {
+      "name": "scalev-landing-pages",
+      "source": "./",
+      "skills": [
+        "./skills/scalev-landing-pages"
+      ],
+      "description": "Create and edit Scalev landing pages and checkout flows in HTML Mode. Builder is deprecated."
     }
   ]
 }

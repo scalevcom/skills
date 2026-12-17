@@ -1,0 +1,3 @@
+### Managed HTML checkout
+
+Use edit_checkout for buyer fields, products, shipping, discounts, quantity and checkout behavior. It generates maintained HTML/runtime code and matching settings. Send only changed options for updates. Example: {expected_revision:0,required_fields:["name","phone","email"]}. Use its shipping boolean and required_fields/optional_fields arrays, not is_* flags or page/display/code objects. HTML/CSS styling and unrelated page metadata remain editable through the general editing tools. Preserve the protected managed checkout script; use edit_checkout for changes to its behavior. Do not generate a merchant settings form for buyers.
