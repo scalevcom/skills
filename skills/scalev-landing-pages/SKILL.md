@@ -17,7 +17,8 @@ Answer questions without writing. For edits, make a focused change and check it 
 
 Read only the guides for your task. With MCP, load the listed paths using `get_skill_resource` with this skill's name and version. Resolve links inside a reference relative to that reference.
 
-- Outside Studio, use [Scalev MCP and API](references/mcp.md) for discovery, draft versions, validation, tracking and publishing. If you only have local files, prepare the document and explain how to import it in HTML Mode. Never claim a remote save.
+- With local source files, use the [Scalev CLI](references/cli.md) to pull a saved display, validate HTML, save a draft and publish an approved version.
+- With a connected server, use [Scalev MCP and API](references/mcp.md) for discovery, draft versions, validation, tracking and publishing. Without API, CLI or MCP access, prepare the document and explain how to import it in HTML Mode. Never claim a remote save.
 - In Studio AI, use the [editor workspace](references/studio.md) only when a workspace manifest is present. Studio loads the applicable guides, including [HTML editing](references/studio-html.md), automatically.
 - For code, follow [HTML Mode](references/html.md). For a sales page, read [landing pages](references/landing.md).
 - For any step in a checkout flow, read [checkout](references/checkout.md). When implementing an order form, also read [custom checkout](references/html-custom-checkout.md). Inside Studio, an empty or managed form uses [managed checkout](references/html-managed-checkout.md) instead.

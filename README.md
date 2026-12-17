@@ -5,9 +5,18 @@
 | Skill | What it covers |
 | --- | --- |
 | [scalev-apps](skills/scalev-apps/SKILL.md) | Building, running, and deploying [Scalev Apps](https://dev.scalev.com/docs/build-an-app) with the Scalev CLI |
-| [scalev-landing-pages](skills/scalev-landing-pages/SKILL.md) | Create and edit landing pages and checkout flows in **HTML Mode only**. Builder mode is deprecated. |
+| [scalev-landing-pages](skills/scalev-landing-pages/SKILL.md) | Create and edit landing pages and checkout flows with the [CLI](skills/scalev-landing-pages/references/cli.md) or MCP in **HTML Mode only**. Builder mode is deprecated. |
 
 ## Install
+
+Start in the folder where you want to work. Run `scalev` to see the available domains.
+
+| Goal | First command | Installed skill |
+| --- | --- | --- |
+| Create an app, clone source or link a folder | `scalev apps setup` | `scalev-apps` |
+| Start a landing page or edit a checkout | `scalev pages setup` | `scalev-landing-pages` |
+
+Both commands sign you in when needed and let you choose a business by name. Use `scalev login` just to sign in and select a business. Use `scalev login --with-pages` for access to both domains in one profile. Publishing is a separate step.
 
 ### With the Scalev CLI
 
@@ -26,7 +35,7 @@ Choose a skill by name or use `--all` to install every official skill. Run `scal
 
 Project installs go in `.claude/skills` and `.agents/skills` with a local `.gitignore`. Keep your own instructions in separate folders because installing or updating replaces the selected skill directories.
 
-`scalev init`, `scalev link` and `scalev git clone` automatically add the bundled `scalev-apps` skill. Run `scalev skill install` without a name for offline setup. Once you install it by name or update it, use `scalev skill update` to keep it current.
+`scalev apps create`, `scalev apps init`, `scalev apps link` and `scalev apps git clone` automatically add the bundled `scalev-apps` skill. Run `scalev skill install` without a name for offline setup. Once you install it by name or update it, use `scalev skill update` to keep it current.
 
 ### As a Claude Code plugin
 

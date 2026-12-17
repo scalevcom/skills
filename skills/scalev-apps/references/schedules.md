@@ -54,13 +54,13 @@ Limits are 50 ms CPU, 50 subrequests and 60 seconds elapsed.
 Run locally first. Local storage is separate and local testing costs zero hosting requests. Automatic runs start only in hosted environments. Choose the hosted environment explicitly. These are individual commands. Only run mutations the user requested.
 
 ```sh
-scalev schedules run daily-report --local
-scalev schedules list --env preview
-scalev schedules list --env production --json
-scalev schedules pause daily-report --env production
-scalev schedules run daily-report --env production --idempotency-key report-check-1
-scalev schedules history daily-report --env production --json
-scalev schedules resume daily-report --env production
+scalev apps schedules run daily-report --local
+scalev apps schedules list --env preview
+scalev apps schedules list --env production --json
+scalev apps schedules pause daily-report --env production
+scalev apps schedules run daily-report --env production --idempotency-key report-check-1
+scalev apps schedules history daily-report --env production --json
+scalev apps schedules resume daily-report --env production
 ```
 
 In the dashboard, open **Schedule**, select the environment and find the Task. Use **Pause** or **Resume** for automatic runs. **Run now** works once even when the Task is **Paused**. Use **Refresh** to check the latest status.

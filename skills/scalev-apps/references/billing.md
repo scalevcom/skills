@@ -20,7 +20,7 @@ For each [managed job](schedules.md), add four requests per dispatch, even for a
 
 - Only usage above each allowance costs Volt. Request, write and time totals accumulate through the month. Storage uses each day's excess, prorated over the days in that month.
 - Scalev rounds each project's cumulative monthly charge up to whole Volt and deducts only the increase. The business sees one combined debit for a day with a charge. The current day's usage can be missing until the next day.
-- `scalev metrics --env production --range 24h` shows activity in one environment. A job appears there once per execution. Use **Billing** for the weighted total across both environments.
-- Traffic continues above the free allowance. If the business balance stays negative for seven days, its apps can return HTTP 503 and scheduled jobs stop. Check **Billing** and `scalev health --env production` before recommending a redeploy. Top up to zero or above to resume. A suspended app keeps its data.
+- `scalev apps metrics --env production --range 24h` shows activity in one environment. A job appears there once per execution. Use **Billing** for the weighted total across both environments.
+- Traffic continues above the free allowance. If the business balance stays negative for seven days, its apps can return HTTP 503 and scheduled jobs stop. Check **Billing** and `scalev apps health --env production` before recommending a redeploy. Top up to zero or above to resume. A suspended app keeps its data.
 
 See [Apps hosting and Volt](https://dev.scalev.com/docs/apps-hosting-billing).

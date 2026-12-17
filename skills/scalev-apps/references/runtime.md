@@ -80,7 +80,7 @@ export default {
 - For WebSockets, answer the upgrade inside an object with `this.ctx.acceptWebSocket(socket)` and handle `webSocketMessage(socket, message)`. Connections stay open while the object sleeps between messages.
 - If the worker exports `App`, it stays available as `env.APP`.
 - Removing a class from `durableObjects` keeps its data. Requests to its objects answer HTTP 410 until you add the class back, and then its data returns. Rolling back works the same way. Scalev retains each class and its data under the original class name.
-- `scalev init --template durable-objects` creates a chat app with this pattern.
+- `scalev apps init --template durable-objects` creates a chat app with this pattern.
 
 ## SQLite
 
@@ -91,17 +91,17 @@ Use `this.ctx.storage.sql`. Preview and Production each have their own database.
 Use `this.env.FILES`, a private Cloudflare R2 bucket: `put(key, body)`, `get(key)`, `head(key)`, and `delete(key)`. Store each file's key in SQLite. Visitors see a file only when your app serves it from one of its routes.
 
 - Preview and Production have separate storage, and files stay when you deploy, publish, or roll back.
-- Files the user adds through Apps AI or `scalev files upload` go to Preview storage. Copy one to Production with `scalev files copy-to-production KEY`.
+- Files the user adds through Apps AI or `scalev apps files upload` go to Preview storage. Copy one to Production with `scalev apps files copy-to-production KEY`.
 - Ship images and other files the app always needs as static files in the build instead.
 - To let browsers keep a file that every visitor may see, such as a blog image, return it with its real `Content-Type`, `Cache-Control: public, max-age=86400` and an `ETag`, and answer `If-None-Match` with 304. Keep private files and personalized responses under `Cache-Control: private, no-store`. Production keeps such a file in the visitor's browser for at most a day, and may serve it directly from Scalev's shared cache for up to an hour. A deleted file can keep loading until then, so give a replaced file a new key, for example one that includes a version or hash. See the caching rules in `hosting.md`, including how to check that a file is cached.
 
 ## Secrets
 
-Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value and a Production value, which the user sets under **Settings → Secrets** on the project page or with `scalev secrets set NAME`. Keep secret values out of code, files, and chat. Send the user directly to secure entry.
+Read API keys and tokens from `this.env.NAME`. Each secret has a Preview value and a Production value, which the user sets under **Settings → Secrets** on the project page or with `scalev apps secrets set NAME`. Keep secret values out of code, files, and chat. Send the user directly to secure entry.
 
 ## Local development
 
-`scalev dev` runs the build, `App`, your Durable Objects, SQLite, and file storage on your computer, and keeps their data in `.scalev/`. Only hosted environments receive project secrets. Report a missing secret by name when running locally.
+`scalev apps dev` runs the build, `App`, your Durable Objects, SQLite, and file storage on your computer, and keeps their data in `.scalev/`. Only hosted environments receive project secrets. Report a missing secret by name when running locally.
 
 ## Limits
 
