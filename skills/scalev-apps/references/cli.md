@@ -26,6 +26,8 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 
 ## Set up
 
+For project deletion, direct the user to **Apps → Settings → Hapus project** in the dashboard. The user enters the verification code there. For recovery, choose **Sampah → Pulihkan** within 24 hours with a free project slot.
+
 | Command | What it does |
 | --- | --- |
 | `scalev apps setup` | Start here. Sign in if needed, pick a business and choose a project by name or start a new one. The CLI installs this skill. |
@@ -33,7 +35,6 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 | `scalev apps usage --month YYYY-MM` | Shows monthly hosting usage across apps. Omit the month for the current month. |
 | `scalev apps get PROJECT` | Shows the project and recent deployments. |
 | `scalev apps update PROJECT --name NAME --auto-preview false` | Changes one or both settings. Only enable automatic Preview deployment when asked. |
-| `scalev apps archive PROJECT --yes` | Archives an unpublished project. Confirm the project and get explicit approval first. |
 | `scalev apps versions PROJECT` | Lists commits and uploaded builds. Use `--limit` and `--cursor` to continue. |
 | `scalev apps git info --project PROJECT` | Reads the Git source and sync status. |
 | `scalev apps create` | Name a new project and choose how to start in an empty folder. |
