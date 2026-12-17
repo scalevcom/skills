@@ -47,7 +47,7 @@ Use a unique name beginning with a letter and up to 64 letters, digits, undersco
 
 Estimate 30 days of runs × 4 requests × enabled environments before deployment. Every five minutes uses 34,560 requests per environment or 69,120 for both in 30 days. Each app includes 100,000 requests per UTC month across Preview and Production. Additional requests cost Volt and traffic continues. Failures and timeouts count as four requests each. Skips cost zero. Check [hosting and Volt](billing.md) for database and file usage.
 
-Limits are 50 ms CPU, 50 subrequests and 60 seconds elapsed.
+Each automatic or manual job run can use up to 2 seconds of CPU time and 1,000 subrequests. The 60-second deadline includes network waits.
 
 ## Check and operate
 

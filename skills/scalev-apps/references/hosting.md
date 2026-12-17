@@ -30,7 +30,8 @@ Scalev serves each app on its own hostname. These rules apply on Preview and Pro
 - Build for online use. Scalev blocks service worker registration, including offline PWA support.
 - Preview only: Preview is private. Scalev checks access before any request reaches the app, including static files and API calls. HTTP 401 with `X-Scalev-Preview: locked` and Scalev's access page means the caller needs Preview access. Check the deployment status before editing code. With the Scalev CLI, open Preview with `scalev apps preview open` or call it with `scalev apps preview fetch PATH`. Browser access lasts one hour, after which `fetch` calls from an open page get the same 401. Point webhooks and external server integrations at Production. Every Preview response gets `private, no-store`. Scalev removes the `preview_code` query parameter and the `X-Scalev-Preview-Access` request header before the app runs. Choose distinct names in your app.
 - Reserve `/.scalev/ready` and `/.scalev/preview-unlock` for Scalev deployment checks and Preview access.
-- Each request can use up to 50 ms of CPU time and 50 subrequests, such as `fetch` calls. CPU time excludes network waits.
+- Each hosted HTTP request can use up to 1 second of CPU time and 250 subrequests, such as `fetch` calls. CPU time measures active processing. Calls to your own Durable Objects are exempt from the subrequest limit.
+- Each automatic or manual job run can use up to 2 seconds of CPU time and 1,000 subrequests. The 60-second deadline includes network waits.
 
 ## Recurring work
 
