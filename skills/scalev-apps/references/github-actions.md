@@ -3,7 +3,7 @@
 Set this up only when the user asks, after the first Preview works. Both workflows run only when someone starts them from the Actions tab. Before connecting a GitHub repository, switch any push-triggered deployment workflow to a manual trigger. To update Preview on every commit, the user can turn on **Deploy otomatis ke Preview** on the project page instead.
 
 1. Commit `scalev.json`, `package.json`, and the lockfile. Check that the build command and the `assets` folder in `scalev.json` are right, because CI runs the same build.
-2. Ask the user to create a restricted API key. As the business owner, they open **Settings → Developers → API Keys** in Scalev, choose **Restricted Key**, and grant `hosted_app:read` and `hosted_app:deploy`. The key works for every app in the business.
+2. Ask the user to create a restricted API key. A member with API key creation and Apps read and deploy permissions can open **Settings → Developers → API Keys** in Scalev, choose **Restricted Key**, and grant `hosted_app:read` and `hosted_app:deploy`. The key works for every app in the business while the creator retains those Apps permissions.
 3. Ask the user to save the key as a repository secret named `SCALEV_API_KEY`, under **Settings → Secrets and variables → Actions → New repository secret** on GitHub. Keep the value out of chat and files.
 4. Ask which workflow they want. Copy it from this skill's `assets` folder and replace `PROJECT_ID` with the `project_id` from `scalev.json`:
    - **Manual Preview:** copy `assets/preview.yml` to `.github/workflows/scalev-preview.yml`. Each run builds the chosen branch and updates the project's one Preview.
