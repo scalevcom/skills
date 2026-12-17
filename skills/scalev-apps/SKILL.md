@@ -7,11 +7,11 @@ description: Build apps, configure recurring scheduled jobs, test locally and de
 
 Scalev Apps hosts a static site, or a Worker app with a SQLite database, for a Scalev business. Each project has one Preview, where the user tries changes, and Production, which their customers use. Apps AI, the editor in the Scalev dashboard, commits to the same Git history you work in.
 
-The Scalev CLI installs this skill and replaces it when the CLI is updated, so don't edit it. Run `scalev skill install` to refresh it.
+The Scalev CLI manages this skill. Keep custom instructions separate and run `scalev skill update` to refresh installed skills.
 
 ## Set up the project
 
-1. Check the CLI with `scalev --version`. It needs version 0.8.0 or newer and Node.js 22 or newer. Update it with `npm install -g @scalev/cli@latest`.
+1. Check the CLI with `scalev --version`. Use Node.js 22 or newer. Install the latest CLI with `npm install -g @scalev/cli@latest`.
 2. Check sign-in with `scalev whoami`. If it fails, ask the user for the login command on the project page, `scalev login --business BUSINESS_ID`. It opens a browser, so ask the user to finish signing in.
 3. Find the project. A linked folder has `project_id` in `scalev.json`. Otherwise, ask the user for the project ID, then:
    - To work on the project's existing source, including Apps AI's commits, run `scalev git clone --project PROJECT_ID` and work in the new folder.
@@ -31,7 +31,7 @@ Run every command from the project folder.
 
 For hosting costs, usage estimates, or a suspended app, read [Hosting and Volt](references/billing.md). Check the project's combined Preview and Production usage before recommending frequent background work. Hosting above the included amounts uses Volt.
 
-For recurring work, read [Scheduled jobs](references/schedules.md) before changing the app. Explain the projected hosting usage and any external effects before a deploy or an automatic Preview push. Use CLI 0.9.0 or later for schedules.
+For recurring work, read [Scheduled jobs](references/schedules.md) before changing the app. Explain the projected hosting usage and any external effects before a deploy or an automatic Preview push.
 
 ## Rules
 

@@ -14,4 +14,4 @@ Both workflows share the project's deployment queue. They don't run for pull req
 
 ## Deploying schedules
 
-Use CLI 0.9.0 or newer to include [scheduled jobs](schedules.md). A push can immediately activate Preview jobs. Estimate usage and select environments before pushing. Promote the exact verified Preview artifact to Production. Keep merchant schedules in `scalev.json` and avoid adding a second timer in GitHub Actions.
+Use the latest CLI to include [scheduled jobs](schedules.md). A push can immediately activate Preview jobs. Estimate usage and select environments before pushing. Promote the exact verified Preview artifact to Production. Keep merchant schedules in `scalev.json` and avoid adding a second timer in GitHub Actions.

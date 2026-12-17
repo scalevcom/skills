@@ -12,9 +12,9 @@ For hosting usage and Volt, see [Hosting and Volt](billing.md). Use `scalev metr
 | `build` | The command that builds the app, such as `npm run build`. |
 | `assets` | The folder the build writes static files to. Defaults to `dist`. |
 | `worker` | Optional. The server entry file, which exports the `App` class. Leave it out for a static app. |
-| `handler` | Optional, CLI 0.8.0 or later. `"worker"` sends requests that aren't files to the worker's default export instead of the `App` object named `main`. |
-| `schedules` | Optional, CLI 0.9.0+. Array of [scheduled jobs](schedules.md) with a name, handler export, cron and optional timezone and environments. |
-| `durableObjects` | Optional, CLI 0.8.0 or later. Your Durable Object classes, as binding name to exported class, such as `{ "ROOMS": "ChatRoom" }`. See [Runtime](runtime.md#your-own-durable-objects). |
+| `handler` | Optional. `"worker"` sends requests that aren't files to the worker's default export instead of the `App` object named `main`. |
+| `schedules` | Optional. Array of [scheduled jobs](schedules.md) with a name, handler export, cron and optional timezone and environments. |
+| `durableObjects` | Optional. Your Durable Object classes, as binding name to exported class, such as `{ "ROOMS": "ChatRoom" }`. See [Runtime](runtime.md#your-own-durable-objects). |
 | `compatibilityDate` | Optional. The Cloudflare Workers compatibility date. |
 | `project_id`, `business`, `api` | Added by `scalev link`. |
 
@@ -26,11 +26,13 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 | --- | --- |
 | `scalev login --business BUSINESS_ID` | Signs in through the browser. |
 | `scalev whoami` | Shows who is signed in. |
-| `scalev init --template static`, `--template sqlite` or `--template durable-objects` | Creates a starter app in an empty folder. `durable-objects` (0.8.0 or later) is a chat with one Durable Object per room. |
+| `scalev init --template static`, `--template sqlite` or `--template durable-objects` | Creates a starter app in an empty folder. `durable-objects` is a chat with one Durable Object per room. |
 | `scalev link --project PROJECT_ID` | Connects the folder to a project and installs this skill. `scalev link --name "My app"` creates a project instead. |
 | `scalev git clone --project PROJECT_ID` | Clones the project's source into a new folder and installs this skill there. Add `--directory DIR` to choose the folder. |
 | `scalev git remote add --project PROJECT_ID` | Adds the project as the `scalev` remote of an existing repository. Then run `git push -u scalev HEAD:main`. |
-| `scalev skill install` | Installs or refreshes this skill in the project. Add `--global` to install it for every project. |
+| `scalev skill list` | Lists the official skills available from Scalev. |
+| `scalev skill install scalev-apps` | Downloads this skill. Use another name or `--all` for other skills. Omit the name to use the bundled Apps skill offline. |
+| `scalev skill update` | Refreshes installed project skills. Add `--global` to install or update skills in your home directory. |
 
 ## Run and deploy
 

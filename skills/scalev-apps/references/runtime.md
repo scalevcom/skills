@@ -3,7 +3,7 @@
 A static app needs only its built files. Server code runs on Cloudflare Workers, from the file that `worker` names in `scalev.json`. It has two shapes:
 
 - **One `App` object** (the default): export a Durable Object class named `App`, and every request that isn't a file goes to the `App` object named `main`. Start here for small apps.
-- **Your own Durable Objects** (CLI 0.8.0 or later): set `"handler": "worker"` and declare classes under `durableObjects`. Requests go to the worker's default export, which sends each one to the object it belongs to, such as one object per chat room, document or customer. Use this when one database would be shared by too many visitors, or when you need WebSockets per room.
+- **Your own Durable Objects**: set `"handler": "worker"` and declare classes under `durableObjects`. Requests go to the worker's default export, which sends each one to the object it belongs to, such as one object per chat room, document or customer. Use this when one database would be shared by too many visitors, or when you need WebSockets per room.
 
 Server code gets SQLite in every Durable Object, plus file storage, secrets and the bindings you declare, all described below. Other Cloudflare bindings such as D1, KV, Queues and Workers AI aren't available, and Scalev ignores bindings declared in `wrangler.toml` or `wrangler.jsonc`, so names like `this.env.DB` are undefined. Keep data in Durable Object SQLite and files in `FILES`.
 

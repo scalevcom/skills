@@ -9,15 +9,24 @@
 
 ## Install
 
-### With the Scalev CLI (Apps only)
+### With the Scalev CLI
 
-Scalev CLI 0.7.0 or later installs `scalev-apps` into a project when you run `scalev init`, `scalev link`, or `scalev git clone`. It writes the skill to `.claude/skills/scalev-apps` for Claude Code and `.agents/skills/scalev-apps` for Codex, Cursor, and other agents, and replaces it when you update the CLI.
+Use the latest CLI with Node.js 22 or newer.
 
 ```sh
 npm install -g @scalev/cli@latest
-scalev skill install            # this project
-scalev skill install --global   # every project on this computer
+scalev skill list
+scalev skill install scalev-apps
+scalev skill install scalev-landing-pages
+scalev skill install --all
+scalev skill update
 ```
+
+Choose a skill by name or use `--all` to install every official skill. Run `scalev skill update` to refresh only the skills already installed. Add `--global` to install or update skills in your home directory. These commands read the public [scalevcom/skills](https://github.com/scalevcom/skills) repository and require no Scalev login.
+
+Project installs go in `.claude/skills` and `.agents/skills` with a local `.gitignore`. Keep your own instructions in separate folders because installing or updating replaces the selected skill directories.
+
+`scalev init`, `scalev link` and `scalev git clone` automatically add the bundled `scalev-apps` skill. Run `scalev skill install` without a name for offline setup. Once you install it by name or update it, use `scalev skill update` to keep it current.
 
 ### As a Claude Code plugin
 
