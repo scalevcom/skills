@@ -14,10 +14,10 @@
       ]
     },
     {
-      "name": "scalev-landing-pages",
+      "name": "scalev-pages",
       "source": "./",
       "skills": [
-        "./skills/scalev-landing-pages"
+        "./skills/scalev-pages"
       ],
       "description": "Create and edit Scalev landing pages and checkout flows in HTML Mode. Builder is deprecated."
     }

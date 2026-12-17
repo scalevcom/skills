@@ -1,8 +1,12 @@
 # CLI commands
 
-Run commands from the project folder. Add `--json` for structured output. `scalev --help` lists every command.
+Run commands from the project folder. Add `--json` for structured output. Use `scalev apps --help` for commands. Inspect an action with `scalev help apps deploy --json` for usage and API details without executing it. Run `scalev auth status --json` to check the account and business privately. For a different business, confirm the target and prefer a one-time `--business ID`. Switch a saved profile only when asked. Use `scalev update --check` to check for a new CLI and get permission before updating.
 
 For hosting usage and Volt, see [Hosting and Volt](billing.md). Use `scalev apps metrics --env preview --range 24h` to inspect activity and **Apps → project → Billing** for the project's charges.
+
+Use `scalev apps deployments get ID` and `scalev apps deployments diagnostics ID` for a specific operation. Confirm its target and get approval before `scalev apps deployments retry ID --yes`, which can affect Production. Use `--project PROJECT` outside a linked folder.
+
+In a linked folder, `scalev apps artifacts upload` builds and uploads without deploying. To deploy a selected version to Preview, use `scalev apps deploy --artifact ID`, `scalev apps deploy --commit SHA` or `scalev apps deploy --head` for the default branch. Keep Production publishing separate.
 
 ## scalev.json
 
@@ -25,12 +29,19 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 | Command | What it does |
 | --- | --- |
 | `scalev apps setup` | Start here. Sign in if needed, pick a business and choose a project by name or start a new one. The CLI installs this skill. |
+| `scalev apps list` | Lists projects in the current business from any directory. Use `--json` to find IDs. |
+| `scalev apps usage --month YYYY-MM` | Shows monthly hosting usage across apps. Omit the month for the current month. |
+| `scalev apps get PROJECT` | Shows the project and recent deployments. |
+| `scalev apps update PROJECT --name NAME --auto-preview false` | Changes one or both settings. Only enable automatic Preview deployment when asked. |
+| `scalev apps archive PROJECT --yes` | Archives an unpublished project. Confirm the project and get explicit approval first. |
+| `scalev apps versions PROJECT` | Lists commits and uploaded builds. Use `--limit` and `--cursor` to continue. |
+| `scalev apps git info --project PROJECT` | Reads the Git source and sync status. |
 | `scalev apps create` | Name a new project and choose how to start in an empty folder. |
-| `scalev login` | Sign in and select a business. Existing project links stay intact. |
+| `scalev auth login` | Sign in and select a business. Existing project links stay intact. |
 | `scalev apps link` | Choose or create a project using the saved business. An empty folder can start from a template or clone existing source. |
-| `scalev whoami` | Shows who is signed in. |
+| `scalev auth whoami` | Shows who is signed in. |
 | `scalev apps init --template static`, `--template sqlite` or `--template durable-objects` | Creates a starter app in an empty folder. `durable-objects` is a chat with one Durable Object per room. |
-| `scalev apps link --project PROJECT_ID` | For a known automation target after `scalev login --business BUSINESS_ID`. Connects the folder to a project and installs this skill. `scalev apps create --name "My app"` creates a project instead. |
+| `scalev apps link --project PROJECT_ID` | For a known automation target after `scalev auth login --business BUSINESS_ID`. Connects the folder to a project and installs this skill. `scalev apps create --name "My app"` creates a project instead. |
 | `scalev apps git clone --project PROJECT_ID` | Clones the project's source into a new folder and installs this skill there. Add `--directory DIR` to choose the folder. |
 | `scalev apps git remote add` | Adds the linked project as the `scalev` remote of an existing repository. Then run `git push -u scalev HEAD:main`. |
 | `scalev skill list` | Lists the official skills available from Scalev. |
@@ -46,7 +57,7 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 | `scalev apps preview --json` | Shows the current Preview build and its URL. |
 | `scalev apps health --env preview --json` | Checks that Preview, or Production with `--env production`, answers. |
 | `scalev apps metrics --env production --range 24h --json` | Request metrics for that environment. `--range` is `1h`, `24h`, or `7d`. |
-| `scalev apps logs --env preview` | Recent 5xx responses, exceptions, and console errors. Add `--follow` for a live stream, or filter with `--q`, `--severity`, and `--status`. Needs `scalev login --with-logs`. |
+| `scalev apps logs --env preview` | Recent 5xx responses, exceptions, and console errors. Add `--follow` for a live stream, or filter with `--q`, `--severity`, and `--status`. Needs `scalev auth login --with-logs`. |
 | `scalev apps logs --deployment DEPLOYMENT_ID` | Why a deployment failed. |
 
 ## Only when the user asks
@@ -67,7 +78,7 @@ Commit `scalev.json` so the team and CI deploy the same project. A deployment up
 
 ## Secrets
 
-The `secrets` commands need `scalev login --with-secrets`. They prompt for values and hide what's typed, so ask the user to run `set` themselves.
+The `secrets` commands need `scalev auth login --with-secrets`. They prompt for values and hide what's typed, so ask the user to run `set` themselves.
 
 | Command | What it does |
 | --- | --- |

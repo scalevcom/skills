@@ -5,18 +5,18 @@
 | Skill | What it covers |
 | --- | --- |
 | [scalev-apps](skills/scalev-apps/SKILL.md) | Building, running, and deploying [Scalev Apps](https://dev.scalev.com/docs/build-an-app) with the Scalev CLI |
-| [scalev-landing-pages](skills/scalev-landing-pages/SKILL.md) | Create and edit landing pages and checkout flows with the [CLI](skills/scalev-landing-pages/references/cli.md) or MCP in **HTML Mode only**. Builder mode is deprecated. |
+| [scalev-pages](skills/scalev-pages/SKILL.md) | Create and edit landing pages and checkout flows with the [CLI](skills/scalev-pages/references/cli.md) or MCP in **HTML Mode only**. Builder mode is deprecated. |
 
 ## Install
 
-Start in the folder where you want to work. Run `scalev` to see the available domains.
+Start in the folder where you want to work. Run `scalev help` to see the command groups. Use `scalev help apps` or `scalev help pages` to explore one group.
 
 | Goal | First command | Installed skill |
 | --- | --- | --- |
 | Create an app, clone source or link a folder | `scalev apps setup` | `scalev-apps` |
-| Start a landing page or edit a checkout | `scalev pages setup` | `scalev-landing-pages` |
+| Start a landing page or edit a checkout | `scalev pages setup` | `scalev-pages` |
 
-Both commands sign you in when needed and let you choose a business by name. Use `scalev login` just to sign in and select a business. Use `scalev login --with-pages` for access to both domains in one profile. Publishing is a separate step.
+Both commands sign you in when needed and let you choose a business by name. Use `scalev auth login` to request Apps and Pages together and choose a business without changing your files. Check `scalev auth` before making changes. See the [Scalev CLI guide](https://dev.scalev.com/docs/scalev-cli) for profiles, business switching and updates. Publishing is a separate step.
 
 ### With the Scalev CLI
 
@@ -26,7 +26,7 @@ Use the latest CLI with Node.js 22 or newer.
 npm install -g @scalev/cli@latest
 scalev skill list
 scalev skill install scalev-apps
-scalev skill install scalev-landing-pages
+scalev skill install scalev-pages
 scalev skill install --all
 scalev skill update
 ```
@@ -42,7 +42,7 @@ Project installs go in `.claude/skills` and `.agents/skills` with a local `.giti
 ```text
 /plugin marketplace add scalevcom/skills
 /plugin install scalev-apps@scalev
-/plugin install scalev-landing-pages@scalev
+/plugin install scalev-pages@scalev
 ```
 
 Install either plugin or both. Each adds the Scalev MCP server, which signs in separately.

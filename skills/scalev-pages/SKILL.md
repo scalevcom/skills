@@ -1,5 +1,5 @@
 ---
-name: scalev-landing-pages
+name: scalev-pages
 description: Create, edit, validate and publish Scalev landing pages and checkout flows in HTML Mode only. Use for a sales page, LP, checkout step, order form or post-purchase experience in Scalev Pages. Builder mode is deprecated and outside this skill.
 ---
 
