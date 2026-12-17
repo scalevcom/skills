@@ -94,7 +94,7 @@ Preview is private. These commands open it with your Scalev login, or with a `SC
 | Command | What it does |
 | --- | --- |
 | `scalev apps preview open [PATH]` | Opens Preview in the user's browser with a link that works once, within 5 minutes. Use `--json` to print `login_url` for a test runner. |
-| `scalev apps preview fetch PATH` | Calls Preview and prints the response body. The HTTP status goes to stderr. Add `--method M`, `--data '…'` or `--data @FILE`, `--header "Name: value"`, `--include`, `--fail`, or `--json`. The CLI returns redirect responses directly. |
+| `scalev apps preview fetch PATH` | Formats JSON responses for the terminal and passes through other content. Use `--json` for automation and parse the `body` string for JSON APIs. The HTTP status goes to stderr in text mode. Supports `--method M`, `--data '…'` or `--data @FILE`, `--header "Name: value"`, `--include` and `--fail`. The CLI returns redirects directly. |
 | `scalev apps preview token --json` | Prints a one-hour token and its header, `X-Scalev-Preview-Access`. |
 
 Scripts can send the token with curl:
