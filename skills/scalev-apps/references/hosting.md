@@ -8,6 +8,10 @@ A browser-only app can be served entirely as static assets. For shared data, aut
 
 `this.env.AI` is undefined in the Apps AI draft, Preview, and Production. For AI features, call a model provider's API from `App` with the provider's API key in a secret, and authenticate or rate-limit the routes that call it. Secrets reach only Preview and Production, so test these features there. Show only real provider output. On failure, return an error status and display a useful message in the app.
 
+## Connect to Scalev
+
+For the app owner's private business data, use **Secrets → Hubungkan Scalev API**. Ask for the minimum scopes and read `this.env.BUSINESS_API_KEY` on the server. Preview and Production share live business data. For other merchants use an OAuth App, validate each selected business against `/v3/me` and keep tokens per grant on the server. Check the viewer's access before returning private data. For a public catalog or checkout use the Storefront API. Read https://dev.scalev.com/docs/use-the-scalev-api-in-apps for the private integration examples.
+
 When integrating a Scalev feature or API, find and read its guide in https://dev.scalev.com/llms.txt before implementing it. Show only products from the live store. Surface setup or loading errors directly.
 
 ## Fast first render

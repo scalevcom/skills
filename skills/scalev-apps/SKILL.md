@@ -9,6 +9,10 @@ Scalev Apps hosts a static site, or a Worker app with a SQLite database, for a S
 
 The Scalev CLI manages this skill. Keep custom instructions separate and run `scalev skill update` to refresh installed skills.
 
+## Connect to Scalev
+
+For private data in the app owner's business, use the managed restricted key in `this.env.BUSINESS_API_KEY`. For other merchants, use an OAuth App with a grant per business. For public shopping, use the Storefront API. Read [Use the Scalev API in Apps](references/scalev-api.md) before implementing an integration.
+
 ## Set up the app
 
 1. Check the CLI with `scalev --version`. Use Node.js 22 or newer. Install the latest CLI with `npm install -g @scalev/cli@latest`.
