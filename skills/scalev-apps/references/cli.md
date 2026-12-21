@@ -17,8 +17,8 @@ Read `app.id` from `scalev apps get --json` and match it to `app_id` in the `app
 | `version` | The file format. Use `1`. |
 | `build` | The command that builds the app, such as `npm run build`. |
 | `assets` | The folder the build writes static files to. Defaults to `dist`. |
-| `worker` | Optional. The server entry file, which exports the `App` class. Leave it out for a static app. |
-| `handler` | Optional. With `"worker"`, Scalev serves build files first and routes all other requests to the worker's default export. |
+| `worker` | Server entry file. Required for a server handler, custom objects or schedules. Omit it for a static app. |
+| `handler` | Optional. After serving matching files, the default `"app"` handler routes requests to the exported `App` Durable Object. Use `"worker"` to route them to the default export, including a server with no Durable Objects. |
 | `schedules` | Optional. Array of [scheduled jobs](schedules.md) with a name, handler export, cron and optional timezone and environments. |
 | `durableObjects` | Optional. Your Durable Object classes, as binding name to exported class, such as `{ "ROOMS": "ChatRoom" }`. See [Runtime](runtime.md#your-own-durable-objects). |
 | `compatibilityDate` | Optional. The Cloudflare Workers compatibility date. |
@@ -28,7 +28,7 @@ Commit `scalev.json` so the team and CI deploy the same app. A deployment upload
 
 ## Set up
 
-For app deletion, direct the user to **Apps → Settings → Hapus app** in the dashboard. The user enters the verification code there. For recovery, choose **Sampah → Pulihkan** within 24 hours with a free app slot.
+Deletion and recovery are dashboard actions. Open the app in **Apps** and scroll to the bottom of **App**. If published, first choose **Nonaktifkan Production** and confirm. **Hapus app → Lanjut ke verifikasi** prompts for a code. Have the user enter it only in the dashboard and confirm **Pindahkan ke Sampah**. To recover, use **Apps → Sampah → Pulihkan** within 24 hours. You need Apps Delete permission, an eligible plan and a free slot for recovery.
 
 | Command | What it does |
 | --- | --- |
@@ -43,13 +43,13 @@ For app deletion, direct the user to **Apps → Settings → Hapus app** in the 
 | `scalev auth login` | Sign in and select a business. Existing app links stay intact. |
 | `scalev apps link` | Choose or create an app using the saved business. An empty folder can start from a template or clone existing source. |
 | `scalev auth whoami` | Shows who is signed in. |
-| `scalev apps init --template static`, `--template sqlite` or `--template durable-objects` | Creates a starter app in an empty folder. `durable-objects` is a chat with one Durable Object per room. |
+| `scalev apps init --template static`, `--template sqlite` or `--template durable-objects` | Creates local files without a hosted app or login. Use a fresh folder and link it later with `scalev apps setup`. `durable-objects` is a chat with one Durable Object per room. |
 | `scalev apps link --app APP_ID` | For a known automation target after `scalev auth login --business BUSINESS_ID`. Connects the folder to an app and installs this skill. `scalev apps create --name "My app"` creates an app instead. |
 | `scalev apps git clone --app APP_ID` | Clones the app's source into a new folder and installs this skill there. Add `--directory DIR` to choose the folder. |
 | `scalev apps git remote add` | Adds the linked app as the `scalev` remote of an existing repository. Then run `git push -u scalev HEAD:main`. |
 | `scalev skill list` | Lists the official skills available from Scalev. |
 | `scalev skill install scalev-apps` | Downloads this skill. Use another name or `--all` for other skills. Omit the name to use the bundled Apps skill offline. |
-| `scalev skill update` | Refreshes installed app skills. Add `--global` to install or update skills in your home directory. |
+| `scalev skill update` | Refreshes installed official skills from the public catalog. Add `--global` to install or update skills in your home directory. |
 
 ## Run and deploy
 
@@ -60,8 +60,10 @@ For app deletion, direct the user to **Apps → Settings → Hapus app** in the 
 | `scalev apps preview --json` | Shows the current Preview build and its URL. |
 | `scalev apps health --env preview --json` | Checks that Preview, or Production with `--env production`, answers. |
 | `scalev apps metrics --env production --range 24h --json` | Request metrics for that environment. `--range` is `1h`, `24h`, or `7d`. |
-| `scalev apps logs --env preview` | Recent 5xx responses, exceptions, and console errors. Add `--follow` for a live stream, or filter with `--q`, `--severity`, and `--status`. Needs `scalev auth login --with-logs`. |
+| `scalev apps logs --env preview` | Recent 5xx responses, exceptions, and console errors. Add `--follow` for a live stream, or filter with `--q`, `--severity`, and `--status`. Use `hosted_app:logs:read`, requested with `scalev auth login --with-logs` for a CLI session. |
 | `scalev apps logs --deployment DEPLOYMENT_ID` | Why a deployment failed. |
+
+In the dashboard, open **App → Riwayat → Versi**. **Deploy ke Preview** appears for an undeployed commit or failed build. For a ready build outside Production, the action is **Rollback** if it predates the live build, otherwise **Publish**. The current Production build has neither action. Check the version number before confirming.
 
 ## Only when the user asks
 
@@ -81,13 +83,13 @@ For app deletion, direct the user to **Apps → Settings → Hapus app** in the 
 
 ## Secrets
 
-The `secrets` commands need `scalev auth login --with-secrets`. They prompt for values and hide what's typed, so ask the user to run `set` themselves.
+Use `scalev auth login --with-secrets` for OAuth if needed, or an API key with the relevant scopes. Listing needs `hosted_app:secrets:read`. Creating and deleting require both `hosted_app:secrets:preview:write` and `hosted_app:secrets:production:write`. Replacement needs write access to each target. Enter values in the hidden prompt. For automation use a private pipe and `--stdin`. With `--separate --stdin`, supply a JSON object with `preview` and `production` strings.
 
 | Command | What it does |
 | --- | --- |
 | `scalev apps secrets list --json` | Lists names and whether each environment has a value. |
 | `scalev apps secrets set NAME --separate` | Creates a secret with a Preview value and a Production value. `--same` uses one value for both. |
-| `scalev apps secrets set NAME --env preview` | Replaces one environment's value. |
+| `scalev apps secrets set NAME --env preview` | Replaces one environment’s value. Use `--env both --separate` to replace both independently. |
 | `scalev apps secrets delete NAME` | Deletes the secret from both environments. |
 
 ## Open Preview
@@ -114,7 +116,7 @@ const { login_url } = JSON.parse(execSync('scalev apps preview open / --json', {
 await page.goto(login_url);
 ```
 
-Set the header per request. A page-wide header sends the token to every site the page loads. Resetting the access code under **Bagikan Preview** on the app page revokes every link and token.
+Set the header per request. A page-wide header sends the token to every site the page loads. On the **App** tab, **Bagikan Preview → Ganti kode akses** invalidates existing Preview links, sessions and tokens.
 
 ## Scheduled jobs
 

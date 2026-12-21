@@ -63,6 +63,6 @@ scalev apps schedules history daily-report --env production --json
 scalev apps schedules resume daily-report --env production
 ```
 
-In the dashboard, open **Schedule**, select the environment and find the Task. Use **Pause** or **Resume** for automatic runs. **Run now** works once even when the Task is **Paused**. Use **Refresh** to check the latest status.
+In **Apps**, open your app’s **Schedule** tab, select the environment and find the Task. The Production-only example appears there after publishing. To control runs you need Apps Deploy access. Use **Pause** or **Resume** for automatic runs. **Run now** works once even when the Task is **Paused**. Use **Refresh** to check the latest status.
 
-Reuse the same idempotency key for the same intent if the response is lost. Inspect seven days of history and authorized server logs before repeating uncertain work. Scalev skips missed or overlapping runs and invokes each handler at most once per occurrence. Pause survives a redeploy by name. Publishing or rolling back uses the exact build. Removal, unpublishing or archiving stops the corresponding schedules. A plan downgrade suspends runs but still allows reading and pausing.
+Reuse the same idempotency key for the same intent if the response is lost. Check **Riwayat 7 hari** before repeating uncertain work. For runs with a request ID, **Log server** opens the matching logs with `hosted_app:logs:read` access. Scalev skips missed or overlapping runs and invokes each handler at most once per occurrence. Pause survives a redeploy by name. Publishing or rolling back uses the exact build. Removal, unpublishing or archiving stops the corresponding schedules. A plan downgrade suspends runs but still allows reading and pausing.

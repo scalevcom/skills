@@ -1,6 +1,6 @@
 # Protect the buyer’s MCP endpoint
 
-For a deliberately public server, keep the dataset and operations safe for anonymous callers. For private use, start with an existing buyer identity and the target client’s connection options. Use a supported server-side authorization library or an existing provider that implements [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization). The app can operate its own issuer. A website login cookie alone will not authenticate a desktop assistant.
+For a deliberately public server, keep the dataset and operations safe for anonymous callers. For private use, start with an existing buyer identity and the target client’s connection options. Use a supported server-side authorization library or an existing provider that implements [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization). The app can operate its own issuer on its published HTTPS host. **Settings → Developers → OAuth Apps** registers clients that request access to a Scalev business. Skip that step for your own buyer login and AI client consent. A website login cookie alone will not authenticate a desktop assistant.
 
 ## Keep the credentials separate
 

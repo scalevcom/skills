@@ -22,3 +22,12 @@ Read only the guides for your task. With MCP, load the listed paths using `get_s
 - In Studio AI, use the [editor workspace](references/studio.md) only when a workspace manifest is present. Studio loads the applicable guides, including [HTML editing](references/studio-html.md), automatically.
 - For code, follow [HTML Mode](references/html.md). For a sales page, read [landing pages](references/landing.md).
 - For any step in a checkout flow, read [checkout](references/checkout.md). When implementing an order form, also read [custom checkout](references/html-custom-checkout.md). Inside Studio, an empty or managed form uses [managed checkout](references/html-managed-checkout.md) instead.
+
+## Import in the dashboard
+
+Use the menu for the intended page type. For an existing page, open its saved version directly.
+
+- **Landing Pages → + Create Landing Page → HTML Sales Page** creates a sales page.
+- **Checkout Flows → + Create Checkout Flow → HTML Checkout Page** creates a checkout. On **Code**, choose **Configure** under **Product Source** to select the store and variants or bundle price options. Confirm the store before the first save. Configure the destination under **After Checkout**.
+
+On **Code**, choose **Import HTML → Paste HTML** or **Upload File** for the complete document. Check **Dependencies and diagnostics**, review necessary origins in **Security** and confirm the page name and slug in **Settings**. Save a draft and inspect the preview. Publishing is a separate action.

@@ -2,21 +2,26 @@
 
 Use these instructions inside the Apps AI editor. Local CLI projects use the [hosting guide](hosting.md) and the [CLI workflow](cli.md).
 
-This skill teaches how to build apps that deploy cleanly through the space deploy pipeline. Every project committed to a space is built by `@cloudflare/worker-bundler` (`createApp` when there are static assets, `createWorker` when there are none) and served on a Dynamic Worker via `WorkerLoader`. Get the conventions right and the preview "just works". Get them wrong and you get a blank page, a 500, or a `Build failed` error.
+In hosted Apps AI, `deploy_space` builds the private editor draft from the working files. The editor saves changed source to Git separately when the run completes successfully. A push to the default branch can trigger a hosted Preview build if automatic Preview is enabled. Check the save result and hosted version before reporting either. A draft build alone proves neither.
+
+## Choose the build path
+
+Inspect the project root before editing. The editor provides file tools without an interactive shell.
+
+- With `scalev.json` at the project root, the hosted source builder uses it for the draft and for builds from Git. A root `package-lock.json` triggers `npm ci`. The builder then runs the configured `build` command if present and packages the declared Worker and assets. Keep the lockfile in sync. For a Vite project, point `assets` at the built output. Run `deploy_space` and inspect the result. A separate Wrangler configuration cannot override this path.
+- Without `scalev.json`, use the Wrangler workflow below. The editor bundles the Worker and serves browser assets as written. Keep frontend JavaScript browser-ready.
 
 ## Managed recurring jobs
 
-For deployed Scalev schedules add `scalev.json` at the repository root, version 1. Use the same Worker entry as Wrangler's `main`, set `assets` to the actual browser-ready directory if present and preserve any custom object declarations and routing. The Scalev source builder uses that file for hosted releases. Keep Wrangler settings for the space draft. Export each scheduled handler by name alongside the existing worker and classes. For example, use `"schedules":[{"name":"daily-report","handler":"dailyReport","cron":"0 8 * * *","timezone":"Asia/Jakarta","environments":["production"]}]` and `export async function dailyReport(event, env)`. Await idempotent work using the environment's bindings. Private drafts never start timers. Explain estimated usage before a commit that activates automatic Preview.
+Add schedules to the root `scalev.json` (version 1). If migrating a Wrangler project, carry over the Worker entry, assets directory, handler and any custom Durable Objects. Adding this file changes the build path, so check existing routes in the draft. Export each scheduled handler by name alongside the existing worker and classes. For example, use `"schedules":[{"name":"daily-report","handler":"dailyReport","cron":"0 8 * * *","timezone":"Asia/Jakarta","environments":["production"]}]` and `export async function dailyReport(event, env)`. Await idempotent work using the environment's bindings. Private drafts never start timers. Explain estimated usage before a commit that activates automatic Preview.
 
-## How the pipeline works
+## Wrangler projects
 
-When `deploy_space(branch)` is called, the space DO:
+For a project without `scalev.json`, the editor builds the draft as follows.
 
-1. Reads every file from the branch's working tree (skipping `.git/`).
-2. Parses `wrangler.json` / `wrangler.jsonc` / `wrangler.toml` for `main`, `compatibility_date`, `compatibility_flags`, and `[assets]`.
-3. If `[assets].directory` is set, files under that directory become static assets served host-side by `handleAssetRequest`. Everything else is built into a Worker via `createApp` (with `server: <main>`).
-4. If no assets directory is configured, only `createWorker({ entryPoint: <main> })` is run. The output is loaded as a Dynamic Worker; all requests go to the Worker.
-5. Previews are served at `/space/:name/preview/:branch/*`. Responses with `content-type: text/html` are run through `HTMLRewriter`, which prefixes root-relative `src` / `href` / `action` attributes with the preview base path. **JS-side fetches and dynamic imports are NOT rewritten.**
+1. The editor reads the working files and checks `wrangler.json`, `wrangler.jsonc` or `wrangler.toml`.
+2. It collects static files from `assets.directory` and bundles server code from `main`. With static assets it uses `createApp`. With only a Worker it uses `createWorker`.
+3. Previews are served at `/space/:name/preview/:branch/*`. Responses with `content-type: text/html` are run through `HTMLRewriter`, which prefixes root-relative `src` / `href` / `action` attributes with the preview base path. **JS-side fetches and dynamic imports are NOT rewritten.**
 
 Practical consequences:
 
@@ -26,7 +31,7 @@ Practical consequences:
 
 ## Project layout
 
-A typical full-stack space project:
+A typical full-stack Wrangler project:
 
 ```
 /
@@ -40,7 +45,7 @@ A typical full-stack space project:
     └── styles.css
 ```
 
-A static-only SPA can skip `src/` entirely — just `wrangler.json` + `public/` is enough as long as `main` points to a minimal pass-through worker or you accept that all requests fall through assets.
+For a static SPA, set `assets.directory` to the folder with the built files and omit `main`.
 
 ## Wrangler config
 
@@ -60,9 +65,9 @@ Minimum viable `wrangler.json`:
 
 Notes:
 
-- `main` is required when there's any server code. The bundler also auto-detects `src/index.ts`, `src/index.js`, `index.ts`, `index.js` if missing.
+- For server code, set `main` to the entry file explicitly.
 - `compatibility_date` defaults to `2025-04-01` if omitted. Set it explicitly for newer features.
-- Add `"compatibility_flags": ["nodejs_compat"]` only if you actually need Node built-ins.
+- Prefer Worker-compatible dependencies. Declaring a Wrangler compatibility flag alone does not guarantee that a Node API will be available in the draft or hosted release.
 - `assets.directory` is the **only** way to ship static files. Files outside this directory are bundled into the Worker or ignored — they will **not** be reachable via URL.
 - `html_handling: "auto-trailing-slash"` is usually what you want for multi-page sites; SPAs should also set `not_found_handling: "single-page-application"` so deep links return `index.html`.
 
@@ -271,7 +276,7 @@ export default {
   runs `alarm()`) and hibernated WebSockets.
 - `App` is optional here. If you export it, reach it as `env.APP`.
 - Binding names use capital letters, digits and underscores. `APP`,
-  `VIBE_APP`, `ASSETS`, `AI`, `FILES` and `SCALEV_*` are reserved, and
+  `VIBE_APP`, `ASSETS`, `AI`, `FILES`, `EMAIL` and `SCALEV_*` are reserved, and
   `App` is bound by the platform, so don't list it.
 - The preview keeps up to 1,000 objects. Resetting the database in the
   editor starts every object over.
@@ -285,9 +290,9 @@ export default {
   supported.
 - **Hosted file uploads.** Use `this.env.FILES` in App for uploaded images, documents, and other files, and save object keys in SQLite. Scalev binds a separate private R2 bucket to each hosted environment. When a request includes hosted Preview FILES object keys, use the supplied key verbatim. Use the view_image tool to inspect the actual pixels when the user asks about an image, references a screenshot for design, or the task depends on its appearance. A visual reference alone does not request embedding it. For a requested cover, serve that object from an app route with its stored content type and use the route as the image source. Show a fallback when the object is absent. Only expose files the user intends to serve. Production copies are explicit owner actions. The private editor provides read-only `FILES.get(key)` and `FILES.head(key)` for confirmed Preview uploads. Check the exact key with `check_preview_file`, build the draft and verify the actual rendered image in the editor. Keep uploads, writes and deletes issued by the app itself on the hosted runtime. Ask for a file only when the hosted check confirms it is missing; an unavailable check is inconclusive. Do not configure custom R2, D1, or KV bindings in the project manifest.
 
-## Static asset rules (read this twice)
+## Static assets in Wrangler projects
 
-The hosted editor serves frontend assets as written. Its workspace tools have no shell or Vite build step. Write browser-ready JavaScript in the configured assets directory. For a new React UI, use pinned browser ES module imports and `React.createElement`. If the project already includes compiled browser assets, you can reuse them. Use `deploy_space` to check the draft in Preview.
+The Wrangler workflow serves static files without compiling frontend code. Write browser-ready JavaScript in the configured assets directory. For a new React UI, use pinned browser ES module imports and `React.createElement`. If the project already includes compiled browser assets, you can reuse them. Use `deploy_space` to check the draft in the editor.
 
 ### **NEVER ship JSX in a `<script type="module">` (or any other script tag).** Browsers cannot parse JSX.
 
@@ -411,7 +416,7 @@ If a project needs more than two or three of these packages, stop using the impo
 
 ## npm dependencies
 
-The bundler installs deps from npm at build time. Limits to respect:
+The Wrangler bundler installs Worker dependencies from npm at build time. These limits apply to that bundler.
 
 - **Flat node_modules.** No two versions of the same package can coexist — peer-dep conflicts will pick one and break the other. Keep dep graphs shallow.
 - **Text-only files** are extracted from tarballs. `.js`, `.ts`, `.json`, `.css`, `.md` work. `.wasm`, `.node`, native binaries, fonts, images do not.
@@ -421,7 +426,7 @@ The bundler installs deps from npm at build time. Limits to respect:
 
 Safe and well-tested deps: `hono`, `zod`, `itty-router`, `nanoid`, `valibot`, `@hono/zod-validator`. Avoid anything that needs node-native modules unless you set `compatibility_flags: ["nodejs_compat"]` and the package is pure JS under that flag.
 
-## Project shapes
+## Wrangler project shapes
 
 | Project shape                       | What you need                                                                          |
 | ----------------------------------- | -------------------------------------------------------------------------------------- |
@@ -433,9 +438,9 @@ Safe and well-tested deps: `hono`, `zod`, `itty-router`, `nanoid`, `valibot`, `@
 
 ## Pre-flight checklist before `deploy_space`
 
-Run through every item — most "preview is broken" reports trace back to one of these.
+For `scalev.json` projects check the build command, lockfile, Worker entry and asset output. For Wrangler projects check these items.
 
-- `wrangler.json` exists at repo root with `main` and (if static assets exist) `[assets].directory`.
+- The root Wrangler config points `main` to the Worker if present and `assets.directory` to the static files if present.
 - Every browser-loaded `.js` / `.mjs` / `<script type="module">` is **plain JS, no JSX**, or wrapped with `@babel/standalone` + `type="text/babel"`.
 - If you use React via importmap (Babel-standalone or pre-compiled with the automatic JSX runtime), the importmap maps **all** of `react`, `react/jsx-runtime`, `react-dom`, and `react-dom/client` — same version on every entry. Missing `react/jsx-runtime` produces `Failed to resolve module specifier "react/jsx-runtime"` and a blank page.
 - The `<script type="importmap">` tag appears **before** any `<script type="module">` (or `type="text/babel" data-type="module"`) that depends on the mapped specifiers.
@@ -448,7 +453,7 @@ Run through every item — most "preview is broken" reports trace back to one of
 - Every `durable_objects` binding has its class in a `new_sqlite_classes` migration. No `d1_databases` / `kv_namespaces` / `r2_buckets` blocks in `wrangler.json`.
 - `compatibility_date` is set if you use APIs newer than the default.
 
-If any of these are off, fix them in the working tree, commit, and redeploy. The preview will pick up the new build on the next `deploy_space` call (the dynamic worker is keyed by commit hash, so old builds are not reused).
+After editing, call `deploy_space` again and inspect the draft for build and browser errors.
 
 ## Minimal end-to-end example
 
@@ -538,7 +543,7 @@ document.getElementById("root").textContent += `  ·  visits: ${v.count}`;
 
 Note `./api/time` (relative) in JS, `/style.css` (root-relative) in HTML. The HTML href is rewritten by the preview; the JS fetch resolves against the document's base URL.
 
-Commit this, call `deploy_space("main")`, and the preview at `/space/<name>/preview/main/` will render the timestamp and an incrementing visit counter persisted in the App DO's SQLite.
+Call `deploy_space` with its default branch (`main`). Check the returned draft preview path for a timestamp. Reload it to verify that the visit counter increments in the App object’s SQLite database.
 
 
 ## Serving on a custom hostname

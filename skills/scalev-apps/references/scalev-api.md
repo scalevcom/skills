@@ -5,15 +5,15 @@ Choose the credential based on whose business the app serves.
 | Use case | Credential | Where requests run |
 | --- | --- | --- |
 | Your own business, such as an internal order dashboard | Restricted business API key | App server |
-| Other Scalev merchants connecting their own businesses | OAuth App and a grant for each connected business | App server |
+| Other Scalev merchants connecting their own businesses | OAuth App and a grant covering the selected business | App server |
 | A public catalog or shopper checkout | Storefront API and a store publishable key | Browser or app server |
 
 The examples below read five orders with `order:list`. Check the [list orders reference](https://dev.scalev.com/reference/listorders) for the fields and filters your app needs. A signed-in visitor also needs permission to view the selected business's orders in **your app**. Preview access controls who can open the site. Your app controls who can view business data.
 
 ## Connect your own business
 
-1. Open your app in **Apps** and go to **Secrets**. Choose **Hubungkan Scalev API** (Connect Scalev API).
-2. Check the business name, select only `order:list`, and confirm. You need permission to create API keys and write secrets in both environments. You can grant permissions you currently hold.
+1. Open your app in **Apps**. On the **App** tab, find **Secrets**. Choose **Hubungkan Scalev API** (Connect Scalev API).
+2. Check the business name. For this example, search **Cari izin** for `order:list`, select only that permission and save. You need permission to create API keys and write secrets in both environments. You can grant permissions you currently hold.
 3. Use `BUSINESS_API_KEY` in server code. Preview and Production share one restricted key and access **the same live business data**. Start with reads. A write in Preview can affect customers.
 4. In a standard Worker, pass `env.BUSINESS_API_KEY`. Inside the default `App` Durable Object, use `this.env.BUSINESS_API_KEY`. Use a test double locally and in the private editor draft. Check the real binding in hosted Preview.
 
@@ -49,11 +49,15 @@ if (request.method === "GET" && new URL(request.url).pathname === "/api/orders")
 
 Implement `authorizeSession` with your app's authentication system. Keep credentials in server bindings and keep request headers, tokens, order bodies and callback URLs out of logs, AI prompts, source files and browser bundles. Anyone with permission to deploy server code can use the bindings.
 
-Use **Secrets → Scalev API** to edit permissions, rotate both copies or disconnect. One managed key belongs to each connected app, separate from the ten ordinary business keys. A key keeps its approved scopes through staffing changes. Revoke unused keys explicitly. Trash suspends the connection. Restore reactivates a valid key. Permanent deletion removes it.
+Under **Secrets**, choose **Ubah izin** to edit scopes, **Ganti key** to rotate the shared key or **Putuskan koneksi** to disconnect. One managed key belongs to each connected app, separate from the ten ordinary business keys. A key keeps its approved scopes through staffing changes. Revoke unused keys explicitly. Trash suspends the connection. Restore reactivates a valid key. Permanent deletion removes it.
 
 ## Connect other merchants with OAuth
 
-Register an **OAuth App** in **Developers**. Configure the exact HTTPS callback URL for each environment, using a separate registration where appropriate. Request only `order:list`. Store the client ID and secret on the server. For example, use the CLI's hidden prompts to enter credentials for each environment.
+Open **Settings → Developers → OAuth Apps → Create OAuth App**. The business registering the integration needs a business email. Supply **Name**, **Redirect URI** and the required **Scopes**. Request only `order:list` for this example. Merchants review existing connections under **Settings → OAuth Apps**.
+
+Use a fixed HTTPS callback such as `https://orders.example.com/oauth/callback`. Scalev rejects `scalev.app` and `myscalev.com` and their subdomains as merchant OAuth redirect hosts. For a callback on Scalev Apps, connect a custom domain to a published app. Use a separate test app, domain and registration for staging. These rules govern Scalev merchant authorization. An app that issues its own buyer tokens controls its own client registrations.
+
+Store **Client ID** and **Client Secret** on the server. Use the [CLI’s hidden prompts](cli.md#secrets) in the linked project. Keep Production credentials out of Preview. If the OAuth flow runs only on the published domain, disable it in Preview and enter unused test values for Preview.
 
 ```sh
 scalev apps secrets set OAUTH_CLIENT_ID --separate
@@ -159,7 +163,7 @@ Supply the selected `unique_id` as `b_uid` on business requests. A revoked selec
 
 ## Verify and troubleshoot
 
-- Run `scalev apps deploy` and `scalev apps preview open`. Sign into the app and compare the five rows with the selected business. Check that signed-out requests and other tenants receive an access error before any order request.
+- For the managed key, run `scalev apps deploy` and `scalev apps preview open` when a Preview is requested. For merchant OAuth, test on the registered callback domain. Sign into the app and compare the five rows with the selected business. Check that signed-out requests and other tenants receive an access error before any order request.
 - **401 from Scalev** means you should check the managed connection or refresh the OAuth grant. A Preview challenge with `X-Scalev-Preview: locked` asks you to open Preview first.
 - **403** means you should check permissions and the selected business. OAuth requires both the granted scopes and the authorizing member's current role. For a restricted key, check the key's own scopes.
 - **429** means you should respect `Retry-After` and back off. Keep retries bounded and check the result of a write before repeating it.

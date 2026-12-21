@@ -129,7 +129,7 @@ export default {
 
 ## Check the result
 
-Start `scalev apps dev`. Save this as `check.mjs` and run `node check.mjs` in a second terminal. Supply the printed MCP URL as an argument if the port differs.
+Start `scalev apps dev`. Save this as `check.mjs` and run `node check.mjs` in a second terminal. The CLI prints the server origin. Append `/mcp` and pass the full URL to `node check.mjs` if the host or port differs.
 
 ```js
 import assert from 'node:assert/strict'
@@ -161,3 +161,18 @@ try {
 ```
 
 Connect the intended desktop assistant to this URL and ask it to follow the restock workflow for 14 days. Inspect how it discovered the skill, retrieved the policy and called the calculator. For this one lot the target is 48 bags. Subtract the 12 on hand to get 36 bags, exactly six cases. Repeat with 13 days to exercise rounding.
+
+## Check hosted Preview
+
+When the user requests a hosted test, run `scalev apps setup` from this folder if it is still unlinked. Select the app by name or create one. Setup keeps `scalev.json` and skips the starter menu. Confirm the business with `scalev auth` and the app with `scalev apps get`. Deploy with `scalev apps deploy --json` and keep the returned `deployment_id` and `preview_url`.
+
+Use the CLI to send a request through the private Preview gate.
+
+```sh
+scalev apps preview fetch /mcp --method POST --fail \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json, text/event-stream' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}'
+```
+
+Expect `coffee-demo` in the initialization result. A browser visit sends a GET and cannot verify the tool. Keep Preview tokens private. After an explicitly requested publish, run `node check.mjs https://YOUR_HOST/mcp` against the public example. For a protected service, use an [authorized buyer client](buyer-access.md#acceptance-checks).

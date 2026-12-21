@@ -1,6 +1,6 @@
 # Scalev agent skills
 
-[Agent skills](https://agentskills.io) that teach Claude Code, Codex, Cursor, and other coding agents how to build on Scalev.
+These [agent skills](https://agentskills.io) are available in Studio AI, Apps AI, the Scalev CLI, and Scalev MCP. You can also install them in Claude Code, Codex, Cursor, and other coding agents.
 
 | Skill | What it covers |
 | --- | --- |
@@ -22,7 +22,11 @@ Start in the folder where you want to work. Run `scalev help` to see the command
 | Create an app, clone source or link a folder | `scalev apps setup` | `scalev-apps` |
 | Start a landing page or edit a checkout | `scalev pages setup` | `scalev-pages` |
 
-Both commands sign you in when needed and let you choose a business by name. Use `scalev auth login` to request Apps and Pages together and choose a business without changing your files. Check `scalev auth` before making changes. See the [Scalev CLI guide](https://dev.scalev.com/docs/scalev-cli) for profiles, business switching and updates. Publishing is a separate step.
+Run these commands in an interactive terminal. They reuse your current session and business or prompt you to sign in and choose a business when needed. The **Apps** dashboard asks for a name only. The CLI offers app starters after you select or create an app in an empty folder. For an existing project, keep its files and review `scalev.json`.
+
+For a checkout, `scalev pages setup` starts with the same local HTML files as a sales page. Choose the store and items before saving the first checkout draft. In the dashboard, start from **Landing Pages** for sales or **Checkout Flows** for checkout.
+
+Use `scalev auth login` to request Apps and Pages together and choose a business without changing your files. Check `scalev auth` before making changes. See the [Scalev CLI guide](https://dev.scalev.com/docs/scalev-cli) for profiles, business switching and updates. Publishing is a separate step.
 
 ### With the Scalev CLI
 
@@ -43,7 +47,7 @@ Choose a skill by name or use `--all` to install every official skill. Run `scal
 
 Project installs go in `.claude/skills` and `.agents/skills` with a local `.gitignore`. Keep your own instructions in separate folders because installing or updating replaces the selected skill directories.
 
-`scalev apps create`, `scalev apps init`, `scalev apps link` and `scalev apps git clone` automatically add the bundled `scalev-apps` skill. Run `scalev skill install` without a name for offline setup. Once you install it by name or update it, use `scalev skill update` to keep it current.
+`scalev apps create`, `scalev apps init`, `scalev apps link` and `scalev apps git clone` automatically add the bundled `scalev-apps` skill. Run `scalev skill install` without a name for offline setup. Use `scalev skill update` to refresh installed skills from the public catalog independently of the executable. Setup and deploy preserve downloaded copies. The additional `scalev-apps-mcp` skill is available by name or with `--all`.
 
 ### As a Claude Code plugin
 
