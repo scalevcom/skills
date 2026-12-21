@@ -7,6 +7,11 @@
 | [scalev-apps](skills/scalev-apps/SKILL.md) | Building, running, and deploying [Scalev Apps](https://dev.scalev.com/docs/build-an-app) with the Scalev CLI |
 | [scalev-apps-mcp](skills/scalev-apps-mcp/SKILL.md) | Host your own [MCP server on Scalev Apps](https://dev.scalev.com/docs/host-an-mcp-server), offer tools and sell skill access to buyers. Try the [runnable Stockroom example](skills/scalev-apps-mcp/references/stockroom.md). |
 | [scalev-pages](skills/scalev-pages/SKILL.md) | Create and edit landing pages and checkout flows with the [CLI](skills/scalev-pages/references/cli.md) or MCP in **HTML Mode only**. Builder mode is deprecated. |
+| [scalev-draft-content](skills/scalev-draft-content/SKILL.md) | Draft marketing and editorial copy in your brand voice. |
+| [scalev-frontend-design](skills/scalev-frontend-design/SKILL.md) | Design and refine interfaces with a distinctive visual identity. |
+| [scalev-frontend-design-landing-page](skills/scalev-frontend-design-landing-page/SKILL.md) | Design marketing and product landing pages around a clear call to action. |
+| [scalev-frontend-design-saas](skills/scalev-frontend-design-saas/SKILL.md) | Design dashboards, settings, and data-heavy SaaS interfaces. |
+| [scalev-impeccable](skills/scalev-impeccable/SKILL.md) | Audit and refine typography, layout, accessibility, copy, and responsive behavior. |
 
 ## Install
 
@@ -29,6 +34,7 @@ scalev skill list
 scalev skill install scalev-apps
 scalev skill install scalev-apps-mcp
 scalev skill install scalev-pages
+scalev skill install scalev-draft-content
 scalev skill install --all
 scalev skill update
 ```
@@ -46,6 +52,7 @@ Project installs go in `.claude/skills` and `.agents/skills` with a local `.giti
 /plugin install scalev-apps@scalev
 /plugin install scalev-apps-mcp@scalev
 /plugin install scalev-pages@scalev
+/plugin install scalev-impeccable@scalev
 ```
 
 Install the plugins you need. The included Scalev MCP connector signs in separately. Your own app serves buyers at its own URL.
@@ -62,12 +69,16 @@ Or copy the desired directory under `skills/` into your agent’s skills folder.
 
 Connect to `https://mcp.scalev.com/mcp`. Use `list_skills` for names and descriptions, `get_skill` for instructions and `get_skill_resource` for a listed reference or asset. Loading a skill does not grant permissions or publish changes.
 
+### In Studio AI and Apps AI
+
+The same official skills appear in Settings → Agent Skills. Choose which skills your business enables. An agent can load a relevant guide on demand, or you can select it in a conversation. Your own uploads remain private to your business. Existing conversations keep the versions they used.
+
 ## Feedback
 
 This repository is published automatically from Scalev's codebase, so pull requests here are overwritten by the next release. Open an issue to report a problem or suggest a change.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Scalev’s original material is available under the [MIT license](LICENSE). Adapted skills include their own notices and license terms in their `references/` directories.
 
 The Scalev Apps skill includes [managed scheduled jobs](skills/scalev-apps/references/schedules.md), local testing and hosting usage guidance.

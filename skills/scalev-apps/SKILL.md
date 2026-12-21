@@ -7,7 +7,9 @@ description: Build apps, configure recurring scheduled jobs, test locally and de
 
 Scalev Apps hosts a static site, or a Worker app with a SQLite database, for a Scalev business. Each app has one Preview, where the user tries changes, and Production, which their customers use. Apps AI, the editor in the Scalev dashboard, commits to the same Git history you work in.
 
-The Scalev CLI manages this skill. Keep custom instructions separate and run `scalev skill update` to refresh installed skills.
+Inside Apps AI, use the editor’s workspace tools and follow its instructions for saving and previewing changes. The terminal workflow below applies to local projects.
+
+The Scalev CLI manages the local copy of this skill. Keep custom instructions separate and run `scalev skill update` to refresh installed skills.
 
 If the app will [host its own MCP server](https://dev.scalev.com/docs/host-an-mcp-server) or sell skills to buyers, use the companion `scalev-apps-mcp` skill. Install it with `scalev skill install scalev-apps-mcp`. Buyers connect to the app's own endpoint.
 
@@ -26,6 +28,8 @@ For private data in the app owner's business, use the managed restricted key in 
 4. If the folder is a Git repository with a remote, pull before you edit.
 
 Run every command from the app folder.
+
+For the Apps AI editor workspace and its preview build, see [App file structure](references/app-file-structure.md).
 
 ## Build and deploy
 

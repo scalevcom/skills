@@ -1,6 +1,6 @@
 {
   "name": "scalev",
-  "description": "Official Scalev skills for apps, MCP servers, landing pages and checkout flows",
+  "description": "Official Scalev skills for Apps, MCP servers, landing pages, checkout, design and content",
   "owner": {
     "name": "Scalev"
   },
@@ -28,6 +28,46 @@
         "./skills/scalev-pages"
       ],
       "description": "Create and edit Scalev landing pages and checkout flows in HTML Mode. Builder is deprecated."
+    },
+    {
+      "name": "scalev-draft-content",
+      "source": "./",
+      "description": "Draft marketing and editorial copy in your brand voice.",
+      "skills": [
+        "./skills/scalev-draft-content"
+      ]
+    },
+    {
+      "name": "scalev-frontend-design",
+      "source": "./",
+      "description": "Design and refine interfaces with a distinctive visual identity.",
+      "skills": [
+        "./skills/scalev-frontend-design"
+      ]
+    },
+    {
+      "name": "scalev-frontend-design-landing-page",
+      "source": "./",
+      "description": "Design marketing and product landing pages around a clear call to action.",
+      "skills": [
+        "./skills/scalev-frontend-design-landing-page"
+      ]
+    },
+    {
+      "name": "scalev-frontend-design-saas",
+      "source": "./",
+      "description": "Design dashboards, settings, and data-heavy SaaS interfaces.",
+      "skills": [
+        "./skills/scalev-frontend-design-saas"
+      ]
+    },
+    {
+      "name": "scalev-impeccable",
+      "source": "./",
+      "description": "Audit and refine typography, layout, accessibility, copy, and responsive behavior.",
+      "skills": [
+        "./skills/scalev-impeccable"
+      ]
     }
   ]
 }
