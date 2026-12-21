@@ -9,6 +9,8 @@ Scalev Apps hosts a static site, or a Worker app with a SQLite database, for a S
 
 The Scalev CLI manages this skill. Keep custom instructions separate and run `scalev skill update` to refresh installed skills.
 
+If the app will [host its own MCP server](https://dev.scalev.com/docs/host-an-mcp-server) or sell skills to buyers, use the companion `scalev-apps-mcp` skill. Install it with `scalev skill install scalev-apps-mcp`. Buyers connect to the app's own endpoint.
+
 ## Connect to Scalev
 
 For private data in the app owner's business, use the managed restricted key in `this.env.BUSINESS_API_KEY`. For other merchants, use an OAuth App with a grant per business. For public shopping, use the Storefront API. Read [Use the Scalev API in Apps](references/scalev-api.md) before implementing an integration.

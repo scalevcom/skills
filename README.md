@@ -5,6 +5,7 @@
 | Skill | What it covers |
 | --- | --- |
 | [scalev-apps](skills/scalev-apps/SKILL.md) | Building, running, and deploying [Scalev Apps](https://dev.scalev.com/docs/build-an-app) with the Scalev CLI |
+| [scalev-apps-mcp](skills/scalev-apps-mcp/SKILL.md) | Host your own [MCP server on Scalev Apps](https://dev.scalev.com/docs/host-an-mcp-server), offer tools and sell skill access to buyers. Try the [runnable Stockroom example](skills/scalev-apps-mcp/references/stockroom.md). |
 | [scalev-pages](skills/scalev-pages/SKILL.md) | Create and edit landing pages and checkout flows with the [CLI](skills/scalev-pages/references/cli.md) or MCP in **HTML Mode only**. Builder mode is deprecated. |
 
 ## Install
@@ -26,6 +27,7 @@ Use the latest CLI with Node.js 22 or newer.
 npm install -g @scalev/cli@latest
 scalev skill list
 scalev skill install scalev-apps
+scalev skill install scalev-apps-mcp
 scalev skill install scalev-pages
 scalev skill install --all
 scalev skill update
@@ -42,10 +44,11 @@ Project installs go in `.claude/skills` and `.agents/skills` with a local `.giti
 ```text
 /plugin marketplace add scalevcom/skills
 /plugin install scalev-apps@scalev
+/plugin install scalev-apps-mcp@scalev
 /plugin install scalev-pages@scalev
 ```
 
-Install either plugin or both. Each adds the Scalev MCP server, which signs in separately.
+Install the plugins you need. The included Scalev MCP connector signs in separately. Your own app serves buyers at its own URL.
 
 ### Other agents
 
