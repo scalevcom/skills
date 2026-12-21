@@ -5,7 +5,7 @@ A static app needs only its built files. Server code runs on Cloudflare Workers,
 - **One `App` object** (the default): export a Durable Object class named `App` to handle all requests remaining after Scalev serves build files. The default object is named `main`. Start here for small apps.
 - **Worker handler**. Set `"handler": "worker"` and provide a default export with `fetch(request, env)`. It can handle requests directly, for example for a stateless MCP server, or route them to [your own Durable Objects](#your-own-durable-objects) declared under `durableObjects`.
 
-Server code gets SQLite in every Durable Object, plus file storage, secrets and the bindings you declare, all described below. Scalev provides only the listed bindings. D1, KV, Queues and Workers AI stay undefined even when declared in `wrangler.toml` or `wrangler.jsonc`. Keep data in Durable Object SQLite and files in `FILES`.
+Server code gets SQLite in every Durable Object, plus file storage, secrets and the bindings you declare, all described below. Scalev supplies the server-side `AI` binding for [asynchronous generation](ai-generation.md). Configure the app in `scalev.json`. Use only the bindings listed here. D1, KV, Queues and direct Workers AI bindings in Wrangler configuration apply only to your own Cloudflare deployments. Keep data in Durable Object SQLite and files in `FILES`.
 
 ## The App class
 
@@ -115,3 +115,7 @@ For [CLI entry](cli.md#secrets), use hidden prompts or a private pipe. Keep secr
 ## Recurring background work
 
 Use [scheduled jobs](schedules.md) for recurring app tasks. The handler receives `(event, env)` outside the object's `fetch` method. Call `env.APP.getByName("main")` or your declared namespace. An individual object's `alarm()` remains independent and can still run object-specific reminders.
+
+## Generate content with Volt
+
+Use `env.AI` in a Worker or `this.env.AI` in the main App during a request. Read [AI generation](ai-generation.md) for model selection, quotes, sample jobs, callbacks and delivery through `FILES`.

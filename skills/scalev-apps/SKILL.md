@@ -43,6 +43,7 @@ For hosting costs, usage estimates, or a suspended app, read [Hosting and Volt](
 ## App features
 
 - For the owner’s private business data, use the managed restricted key in `env.BUSINESS_API_KEY` in a Worker or `this.env.BUSINESS_API_KEY` inside `App`. For other merchants, use an OAuth App and check the selected business against the grant. For public shopping, use the Storefront API. Read [Use the Scalev API in Apps](references/scalev-api.md) before implementing an integration.
+- For an app that generates text, images, video or speech, read [AI generation](references/ai-generation.md). Choose the model in each server call. For artwork requested in Apps AI, follow the [editor approval flow](references/hosting.md#dashboard-and-editor).
 - For recurring work, read [Scheduled jobs](references/schedules.md). Explain usage and external effects before a deploy or automatic Preview push.
 - Use the server-side `EMAIL` binding for transactional email. See [hosting](references/hosting.md) for verification, Preview and event handling.
 - For local projects, see [CLI commands](references/cli.md) and use `scalev skill update` to refresh installed skills. The Scalev MCP connector at `https://mcp.scalev.com/mcp` signs in separately and can report Preview links and deployment status.
@@ -50,4 +51,5 @@ For hosting costs, usage estimates, or a suspended app, read [Hosting and Volt](
 ## Cookbooks
 
 - For a database-backed app, see [Build a CRUD app](https://dev.scalev.com/docs/build-a-crud-app). For a live data integration, see [Order dashboard](https://dev.scalev.com/docs/order-dashboard).
+- To turn a buyer's photo into a private clip, follow [Generate a product video](https://dev.scalev.com/docs/generate-a-product-video).
 - To [host an MCP server](https://dev.scalev.com/docs/host-an-mcp-server) or [sell skills](https://dev.scalev.com/docs/sell-mcp-skills), use the companion `scalev-apps-mcp` skill. If the business has enabled it, select it in the conversation. For a local project, run `scalev skill install scalev-apps-mcp`. Buyers connect to the app’s own endpoint.

@@ -6,17 +6,21 @@ For a new interactive app, default to React. When a frontend build step is avail
 
 A browser-only app can be served entirely as static assets. For shared data, authenticated actions, or private API keys, use a Worker. For shared state, use a named `App` class that extends `DurableObject` or your own Durable Object classes when data splits naturally by room, document or customer (see [Runtime](runtime.md#your-own-durable-objects)). SQLite comes with each Durable Object. Use `this.ctx.storage.sql` for records. On the app’s **App** tab, add credentials under **Secrets → Tambah secret**. Read `this.env.KEY_NAME` in an object or `env.KEY_NAME` in a Worker handler. Authenticate actions that access private data or spend API credit.
 
-`this.env.AI` is undefined in the Apps AI draft, Preview, and Production. For AI features, call a model provider's API from `App` with the provider's API key in a secret, and authenticate or rate-limit the routes that call it. Secrets reach only Preview and Production, so test these features there. Show only real provider output. On failure, return an error status and display a useful message in the app.
-
 ## Dashboard and editor
 
 In **Apps**, **Buat app** asks for **Nama app**. Choose **Buka Apps AI** on the app page to describe the project. The editor builds a private draft. A commit can also trigger a hosted build if **Deploy otomatis ke Preview** is on. Check the hosted version before sharing it. Use **Buat Preview** for the first build or **Perbarui Preview** for changed source on the **App** tab. Publish only when explicitly requested.
+
+For artwork in Apps AI, call `propose_images` with one to four descriptions and any Preview reference keys. Ask the merchant to review the maximum Volt charge in **Gambar** and end the turn for confirmation. Reuse the approved Preview file through `FILES`. The merchant copies it to Production explicitly.
 
 ## Connect to Scalev
 
 For the app owner's private business data, open **App → Secrets → Hubungkan Scalev API** on the dashboard. Ask for the minimum scopes and read `BUSINESS_API_KEY` through the server binding. Preview and Production share live business data. For other merchants, register an OAuth App under **Settings → Developers → OAuth Apps**. The provider business needs an email. Use a callback on a domain you control. Scalev rejects `scalev.app` and `myscalev.com` hosts and their subdomains for merchant OAuth callbacks. Validate each selected business against `/v3/me` and keep tokens per grant on the server. Check the viewer's access before returning private data. For a public catalog or checkout use the Storefront API. Read https://dev.scalev.com/docs/use-the-scalev-api-in-apps for the private integration examples.
 
 When integrating a Scalev feature or API, find and read its guide in https://dev.scalev.com/llms.txt before implementing it. Show only products from the live store. Surface setup or loading errors directly.
+
+## Generate content with AI
+
+When the app generates text, images, video or speech, use `env.AI` in a Worker or `this.env.AI` in the main App during a request. Choose `model` per call. Check the buyer and budget, reuse one `idempotencyKey` per operation and handle `job.sample` before delivery. Read https://dev.scalev.com/docs/generate-with-ai for options, billing and callbacks.
 
 ## Fast first render
 
