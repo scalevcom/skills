@@ -43,6 +43,7 @@ For hosting costs, usage estimates, or a suspended app, read [Hosting and Volt](
 ## App features
 
 - For the owner’s private business data, use the managed restricted key in `env.BUSINESS_API_KEY` in a Worker or `this.env.BUSINESS_API_KEY` inside `App`. For other merchants, use an OAuth App and check the selected business against the grant. For public shopping, use the Storefront API. Read [Use the Scalev API in Apps](references/scalev-api.md) before implementing an integration.
+- For sensitive OAuth operations such as order or customer downloads, follow [Sensitive actions](references/sensitive-actions.md). Use an interactive member session, check each request and open Scalev Auth only when required. Only the user can change verification in Auth.
 - For an app that generates text, images, video or speech, read [AI generation](references/ai-generation.md). Choose the model in each server call. For artwork requested in Apps AI, follow the [editor approval flow](references/hosting.md#dashboard-and-editor).
 - For recurring work, read [Scheduled jobs](references/schedules.md). Explain usage and external effects before a deploy or automatic Preview push.
 - Use the server-side `EMAIL` binding for transactional email. See [hosting](references/hosting.md) for verification, Preview and event handling.

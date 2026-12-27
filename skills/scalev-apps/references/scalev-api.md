@@ -5,7 +5,8 @@ Choose the credential based on whose business the app serves.
 | Use case | Credential | Where requests run |
 | --- | --- | --- |
 | Your own business, such as an internal order dashboard | Restricted business API key | App server |
-| Other Scalev merchants connecting their own businesses | OAuth App and a grant covering the selected business | App server |
+| Background work for other merchants | OAuth App with a business grant | App server |
+| A signed-in member performing a [sensitive action](sensitive-actions.md) | Interactive OAuth with the member’s business session | App server and Auth popup when required |
 | A public catalog or shopper checkout | Storefront API and a store publishable key | Browser or app server |
 
 The examples below read five orders with `order:list`. Check the [list orders reference](https://dev.scalev.com/reference/listorders) for the fields and filters your app needs. A signed-in visitor also needs permission to view the selected business's orders in **your app**. Preview access controls who can open the site. Your app controls who can view business data.
@@ -64,6 +65,8 @@ scalev apps secrets set OAUTH_CLIENT_ID --separate
 scalev apps secrets set OAUTH_CLIENT_SECRET --separate
 scalev apps secrets list
 ```
+
+The example below uses background OAuth to list orders. For order or customer exports and other protected operations, follow [Sensitive actions](sensitive-actions.md) for interactive sign-in, consent on demand and verification.
 
 ### Start consent
 
