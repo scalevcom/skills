@@ -4,6 +4,8 @@ Use these instructions inside the Apps AI editor. Local CLI projects use the [ho
 
 In hosted Apps AI, `deploy_space` builds the private editor draft from the working files. The editor saves changed source to Git separately when the run completes successfully. A push to the default branch can trigger a hosted Preview build if automatic Preview is enabled. Check the save result and hosted version before reporting either. A draft build alone proves neither.
 
+If the user asks you to skip deployment or preview builds, skip the build and browser steps throughout this guide. Review the changed source, report the changes and any checks you skipped, then stop.
+
 ## Choose the build path
 
 Inspect the project root before editing. The editor provides file tools without an interactive shell.
@@ -453,7 +455,7 @@ For `scalev.json` projects check the build command, lockfile, Worker entry and a
 - Every `durable_objects` binding has its class in a `new_sqlite_classes` migration. No `d1_databases` / `kv_namespaces` / `r2_buckets` blocks in `wrangler.json`.
 - `compatibility_date` is set if you use APIs newer than the default.
 
-After editing, call `deploy_space` again and inspect the draft for build and browser errors.
+When preview builds are allowed, call `deploy_space` after editing and inspect the draft for build and browser errors. If the browser check is unavailable, report which checks you could complete. Avoid changing working code or rebuilding just to retry the browser check.
 
 ## Minimal end-to-end example
 
